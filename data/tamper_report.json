@@ -1,0 +1,156 @@
+{
+  "passed": 30,
+  "tests": [
+    {
+      "description": "T1 wrong dps=53",
+      "id": "TM-01",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T1 nonzero EL residual",
+      "id": "TM-02",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T1 flipped N_{+,+} sign to HH",
+      "id": "TM-03",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T1 ray contour non-invariance",
+      "id": "TM-04",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T1 flipped tensor N4 stability sign",
+      "id": "TM-05",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T1 flipped two-vacuum LV ratio sign",
+      "id": "TM-06",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T2 missing Stokes case",
+      "id": "TM-07",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T2 failed resurgence cancellation",
+      "id": "TM-08",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T2 failed lateral Borel discontinuity",
+      "id": "TM-09",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T2 nonzero LHP WDW residual",
+      "id": "TM-10",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T2 broken LHP continuity",
+      "id": "TM-11",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T3 broken Robin BC",
+      "id": "TM-12",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T3 wrong large-q1 S2/S1 limit (2 instead of 3)",
+      "id": "TM-13",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T3 corrupted mixed-Robin exponent",
+      "id": "TM-14",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T3 broken Neumann Eq. (31) identity",
+      "id": "TM-15",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T3 broken Eq. (38) Borel-Laplace error",
+      "id": "TM-16",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T4 wrong R^2 cancellation flag",
+      "id": "TM-17",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T4 broken SE = -SWald identity",
+      "id": "TM-18",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T4 wrong Euler char chi(S^4)=1",
+      "id": "TM-19",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T4 wrong GB critical zero-crossing",
+      "id": "TM-20",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T5 negative M^-1 entry",
+      "id": "TM-21",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T5 diverged Neumann series",
+      "id": "TM-22",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T5 wrong ETW Boundary/BoS factor",
+      "id": "TM-23",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T5 broken CdL Minkowski limit",
+      "id": "TM-24",
+      "status": "REJECTED"
+    },
+    {
+      "description": "Audit forbidden hardcoded verified boolean",
+      "id": "TM-25",
+      "status": "REJECTED"
+    },
+    {
+      "description": "Audit flipped flagged boolean",
+      "id": "TM-26",
+      "status": "REJECTED"
+    },
+    {
+      "description": "Manifest SHA-256 mismatch on mutated byte",
+      "id": "TM-27",
+      "status": "REJECTED"
+    },
+    {
+      "description": "Manifest missing file",
+      "id": "TM-28",
+      "status": "REJECTED"
+    },
+    {
+      "description": "python3 -O refused with exit 2",
+      "id": "TM-29",
+      "status": "REJECTED"
+    },
+    {
+      "description": "PYTHONOPTIMIZE=1 refused with exit 2",
+      "id": "TM-30",
+      "status": "REJECTED"
+    }
+  ],
+  "total": 30
+}

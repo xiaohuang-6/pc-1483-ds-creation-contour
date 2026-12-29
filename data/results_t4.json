@@ -1,0 +1,122 @@
+{
+  "dps": 80,
+  "fR_wald": {
+    "SE_equals_minus_SWald_exact_identity": true,
+    "S_Wald_R2_formula": "24*pi^2/Lambda + 192*pi^2*c2",
+    "S_Wald_R3_1st_order": "24*pi^2/Lambda + 192*pi^2*c2 + 768*pi^2*c3*Lambda",
+    "c2_cancels_in_S2_minus_S1": true,
+    "c2_drops_out_of_trace_EOM": true,
+    "c3_flip_requires_trans_planckian_if_L2_ll_L1": true,
+    "dS_R3_factored": "24*pi^2*(L1 - L2)*(1/(L1*L2) - 32*c3)",
+    "nonpert_fR_rows": [
+      {
+        "R1": "1.1834261470412956707",
+        "R2": "0.39936305248224365565",
+        "S2_minus_S1": "1594.143257944411108629861",
+        "SE1_plus_SW1_err": "1.07952e-78",
+        "S_Wald_1": "766.987986710108975437843",
+        "S_Wald_2": "2361.131244654520084067704",
+        "c3": "-0.01"
+      },
+      {
+        "R1": "1.2",
+        "R2": "0.4",
+        "S2_minus_S1": "1579.136704174297379013519",
+        "SE1_plus_SW1_err": "0.0",
+        "S_Wald_1": "789.5683520871486895067593",
+        "S_Wald_2": "2368.705056261446068520278",
+        "c3": "0.0"
+      },
+      {
+        "R1": "1.2088321827258902293",
+        "R2": "0.40032077046664713305",
+        "S2_minus_S1": "1571.516832686203376617339",
+        "SE1_plus_SW1_err": "0.0",
+        "S_Wald_1": "800.9796700678894527052008",
+        "S_Wald_2": "2372.49650275409282932254",
+        "c3": "0.005"
+      },
+      {
+        "R1": "1.2379430264730539385",
+        "R2": "0.40129244763053280915",
+        "S2_minus_S1": "1548.14541943694601176652",
+        "SE1_plus_SW1_err": "2.15904e-78",
+        "S_Wald_1": "835.7437614677849006889897",
+        "S_Wald_2": "2383.88918090473091245551",
+        "c3": "0.02"
+      }
+    ]
+  },
+  "gauss_bonnet_4d": {
+    "S4_GB_density_equals_24_over_ell4": true,
+    "aGB_crit_vac1_H1": "-0.2500000000000000000000000",
+    "aGB_crit_vac2_H0p5": "-1.000000000000000000000000",
+    "chi_B4": 1,
+    "chi_S4": 2,
+    "critical_alpha_GB_Lambda_zero_crossing": "-3/4",
+    "eq123_2308_df_exact": "-6*(x-1)^2/x^4",
+    "eq123_2308_x0_exact": "2 + 2^(1/3) + 2^(2/3)",
+    "eq123_2308_x0_num": "4.84732210186307263951891624655",
+    "gb_HH_exp_formula": "+16*pi^2*alpha_GB (amplitude), +32*pi^2*alpha_GB (probability)",
+    "gb_LV_exp_formula": "-16*pi^2*alpha_GB (amplitude), -32*pi^2*alpha_GB (probability)",
+    "gb_cancels_in_two_vacuum_S4_ratio": true,
+    "gb_two_vacuum_table": [
+      {
+        "HH_beats_LV_vac1": false,
+        "HH_beats_LV_vac2": false,
+        "alpha_GB": "-1.5",
+        "ln_J1_over_J2_HH": "-236.8705056261446068520278",
+        "ln_J1_over_J2_LV": "236.8705056261446068520278",
+        "ln_amp_HH_vac1": "-197.3920880217871723766898",
+        "ln_amp_HH_vac2": "-78.95683520871486895067593",
+        "ln_amp_LV_vac1": "197.3920880217871723766898",
+        "topology_shift_B4_vs_T3_HH": "-473.7410112522892137040556"
+      },
+      {
+        "HH_beats_LV_vac1": false,
+        "HH_beats_LV_vac2": true,
+        "alpha_GB": "-0.5",
+        "ln_J1_over_J2_HH": "-236.8705056261446068520278",
+        "ln_J1_over_J2_LV": "236.8705056261446068520278",
+        "ln_amp_HH_vac1": "-39.47841760435743447533796",
+        "ln_amp_HH_vac2": "78.95683520871486895067593",
+        "ln_amp_LV_vac1": "39.47841760435743447533796",
+        "topology_shift_B4_vs_T3_HH": "-157.9136704174297379013519"
+      },
+      {
+        "HH_beats_LV_vac1": true,
+        "HH_beats_LV_vac2": true,
+        "alpha_GB": "0.0",
+        "ln_J1_over_J2_HH": "-236.8705056261446068520278",
+        "ln_J1_over_J2_LV": "236.8705056261446068520278",
+        "ln_amp_HH_vac1": "39.47841760435743447533796",
+        "ln_amp_HH_vac2": "157.9136704174297379013519",
+        "ln_amp_LV_vac1": "-39.47841760435743447533796",
+        "topology_shift_B4_vs_T3_HH": "0"
+      },
+      {
+        "HH_beats_LV_vac1": true,
+        "HH_beats_LV_vac2": true,
+        "alpha_GB": "0.5",
+        "ln_J1_over_J2_HH": "-236.8705056261446068520278",
+        "ln_J1_over_J2_LV": "236.8705056261446068520278",
+        "ln_amp_HH_vac1": "118.4352528130723034260139",
+        "ln_amp_HH_vac2": "236.8705056261446068520278",
+        "ln_amp_LV_vac1": "-118.4352528130723034260139",
+        "topology_shift_B4_vs_T3_HH": "157.9136704174297379013519"
+      },
+      {
+        "HH_beats_LV_vac1": true,
+        "HH_beats_LV_vac2": true,
+        "alpha_GB": "1.0",
+        "ln_J1_over_J2_HH": "-236.8705056261446068520278",
+        "ln_J1_over_J2_LV": "236.8705056261446068520278",
+        "ln_amp_HH_vac1": "197.3920880217871723766898",
+        "ln_amp_HH_vac2": "315.8273408348594758027037",
+        "ln_amp_LV_vac1": "-197.3920880217871723766898",
+        "topology_shift_B4_vs_T3_HH": "315.8273408348594758027037"
+      }
+    ]
+  },
+  "theorem": "T4_higher_curvature_fR_wald_and_4d_gauss_bonnet"
+}

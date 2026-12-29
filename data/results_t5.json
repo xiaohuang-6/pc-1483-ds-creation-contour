@@ -1,0 +1,210 @@
+{
+  "dps": 80,
+  "etw_and_cdl": {
+    "boundary_correction_is_2x_bos": true,
+    "cdl_eq22_flat_limit": "1",
+    "cdl_eq22_mink_B_limit_formula": "24*pi**2*MP**4/Vf",
+    "cdl_eq22_mink_limit_lhopital": "(sqrt(xc**2 + 2*xc + 1) - 1)/(xc*(xc**2 + 2*xc + 1))",
+    "cdl_eq22_mink_limit_sympy_limit": "(xc + 1)**(-2)",
+    "cdl_eq22_mink_matches_Sf_with_lhopital": true,
+    "eq15_16_18_19_20_21_exact": true,
+    "etw_table": [
+      {
+        "LV_bnd_enh_vac1_ln": "78.562055967380969537",
+        "LV_bos_enh_vac1_ln": "39.281027983690484768",
+        "S_bnd_1": "-0.39477924133389941372",
+        "S_bnd_2": "-10.657973798561573081",
+        "S_bos_neg_1": "-39.675807225024384182",
+        "S_bos_neg_2": "-360.63474533849769682",
+        "T4_over_MP3": "0.01",
+        "ln_J1_over_J2_HH_bos": "-320.95893811347331264",
+        "ln_J1_over_J2_LV_bnd": "10.263194557227673667",
+        "ln_J1_over_J2_LV_bos": "320.95893811347331264"
+      },
+      {
+        "LV_bnd_enh_vac1_ln": "75.013919016960042418",
+        "LV_bos_enh_vac1_ln": "37.506959508480021209",
+        "S_bnd_1": "-3.9429161917548265329",
+        "S_bnd_2": "-105.41243427119504866",
+        "S_bos_neg_1": "-41.449875700234847742",
+        "S_bos_neg_2": "-408.01197557481443461",
+        "T4_over_MP3": "0.1",
+        "ln_J1_over_J2_HH_bos": "-366.56209987457958687",
+        "ln_J1_over_J2_LV_bnd": "101.46951807944022213",
+        "ln_J1_over_J2_LV_bos": "366.56209987457958687"
+      },
+      {
+        "LV_bnd_enh_vac1_ln": "43.646265045727820454",
+        "LV_bos_enh_vac1_ln": "21.823132522863910227",
+        "S_bnd_1": "-35.310570162987048497",
+        "S_bnd_2": "-591.26452177856243472",
+        "S_bos_neg_1": "-57.133702685850958724",
+        "S_bos_neg_2": "-650.93801932849812764",
+        "T4_over_MP3": "1.0",
+        "ln_J1_over_J2_HH_bos": "-593.80431664264716891",
+        "ln_J1_over_J2_LV_bnd": "555.95395161557538622",
+        "ln_J1_over_J2_LV_bos": "593.80431664264716891"
+      },
+      {
+        "LV_bnd_enh_vac1_ln": "1.5332883893366076869",
+        "LV_bos_enh_vac1_ln": "0.76664419466830384346",
+        "S_bnd_1": "-77.423546819378261264",
+        "S_bnd_2": "-709.03762454327242918",
+        "S_bos_neg_1": "-78.190191014046565107",
+        "S_bos_neg_2": "-709.82457071085312487",
+        "T4_over_MP3": "10.0",
+        "ln_J1_over_J2_HH_bos": "-631.63437969680655976",
+        "ln_J1_over_J2_LV_bnd": "631.61407772389416791",
+        "ln_J1_over_J2_LV_bos": "631.63437969680655976"
+      },
+      {
+        "LV_bnd_enh_vac1_ln": "0.015786631210214656124",
+        "LV_bos_enh_vac1_ln": "0.0078933156051073280621",
+        "S_bnd_1": "-78.941048577504654295",
+        "S_bnd_2": "-710.59572603775148422",
+        "S_bos_neg_1": "-78.948941893109761623",
+        "S_bos_neg_2": "-710.60362145809265239",
+        "T4_over_MP3": "100.0",
+        "ln_J1_over_J2_HH_bos": "-631.65467956498289076",
+        "ln_J1_over_J2_LV_bnd": "631.65467746024682992",
+        "ln_J1_over_J2_LV_bos": "631.65467956498289076"
+      }
+    ],
+    "phase_diagram_S1_20_S2_40": [
+      {
+        "G12": "1e-12",
+        "HH": {
+          "ln_p1_over_p2": "-22.3025850929850457",
+          "sensitivity": "0.999999999990",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "17.6969298594641254",
+          "sensitivity": "0.999515070076",
+          "winner": "vac1"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "25.3284360229344938",
+          "sensitivity": "8.75651076271e-15",
+          "winner": "vac1"
+        }
+      },
+      {
+        "G12": "1e-6",
+        "HH": {
+          "ln_p1_over_p2": "-22.3025760930435268",
+          "sensitivity": "0.999990000100",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "11.5108664305536919",
+          "sensitivity": "0.00205691605937",
+          "winner": "vac1"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "11.5129254649702490",
+          "sensitivity": "8.75651951921e-21",
+          "winner": "vac1"
+        }
+      },
+      {
+        "G12": "1e-2",
+        "HH": {
+          "ln_p1_over_p2": "-22.2172252438759188",
+          "sensitivity": "0.909090909088",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "2.30258488502366685",
+          "sensitivity": "2.08176472528e-7",
+          "winner": "vac1"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "2.30258509320016105",
+          "sensitivity": "8.84407587031e-25",
+          "winner": "vac1"
+        }
+      },
+      {
+        "G12": "1.0",
+        "HH": {
+          "ln_p1_over_p2": "-20.5978369999124212",
+          "sensitivity": "0.0909090915819",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "-2.30258507650481687",
+          "sensitivity": "4.12230718540e-9",
+          "winner": "vac2"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "-2.30258507238250967",
+          "sensitivity": "1.75130213449e-26",
+          "winner": "vac2"
+        }
+      },
+      {
+        "G12": "1e9",
+        "HH": {
+          "ln_p1_over_p2": "-20.0000000009000000",
+          "sensitivity": "1.00000001639e-10",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "-19.9526236734557600",
+          "sensitivity": "9.53728433408e-11",
+          "winner": "vac2"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "-19.9526236733603871",
+          "sensitivity": "4.05177626478e-28",
+          "winner": "vac2"
+        }
+      }
+    ]
+  },
+  "rate_equation": {
+    "detM_formula": "G12*G2T + G21*G1T + G1T*G2T",
+    "down_tunneling_trap_limit": "(G21 + G2T) / G12",
+    "eq84_exact_match": true,
+    "eq86_implicit_assumption_flagged": "G12 << G2T required to drop G12*exp(S1) from detailed-balance numerator",
+    "m5_S_vec": [
+      "20",
+      "35",
+      "55",
+      "80",
+      "120"
+    ],
+    "m5_column_drains": [
+      "1.18500000000000",
+      "1.82900000000000",
+      "0.688000000000000",
+      "0.445000000000000",
+      "0.182000000000000"
+    ],
+    "m5_frac_HH": [
+      "0.00349076893799371636",
+      "0.00105840193568557078",
+      "0.00359066724055471861",
+      "0.0198398118364186237",
+      "0.972020350049347371"
+    ],
+    "m5_frac_LV": [
+      "0.789022200397533858",
+      "0.0956884313218992354",
+      "0.0682655177193372822",
+      "0.0254997055780374722",
+      "0.0215241449831921523"
+    ],
+    "m5_inv_min_entry": "0.00487856275552328263",
+    "m5_neumann_80term_err": "0e-78",
+    "mobius_sensitivity_exact": true,
+    "rJ_crit_p1_eq_p2": "(G12 + G1T - G21) / (G21 + G2T - G12)",
+    "sensitivity_limits_at_0_and_inf": [
+      0,
+      0
+    ],
+    "swampy_limit_sensitivity": 1
+  },
+  "theorem": "T5_local_wdw_rate_equation_etw_and_phase_diagram"
+}

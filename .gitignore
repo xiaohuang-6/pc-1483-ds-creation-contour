@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+cpp/qc_check
+cpp/qc_check.o
+*.tmp

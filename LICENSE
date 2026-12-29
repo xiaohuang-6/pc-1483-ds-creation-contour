@@ -1,0 +1,12 @@
+Copyright 2026 Xiao Huang
+
+Code in this repository (scripts/, cpp/, verify.sh) is licensed under the
+Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Text, documentation, proofs, tables, and derived numerical data
+(README.md, proof.md, sources.md, log.md, data/, summary.json, manifest.json,
+trace/) are licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+
+No third-party PDFs, LaTeX sources, or restricted benchmark files are
+redistributed in this repository.

@@ -1,0 +1,202 @@
+{
+  "dps": 80,
+  "neumann_2402_sec4": {
+    "eq30_exact_match": true,
+    "eq31_exact_match": true,
+    "eq33_airy_quad_rel_err": "9.84088e-59",
+    "eq36_vs_eq37_ratios": [
+      {
+        "eq36_scaled": "1",
+        "eq37": "1",
+        "m": 0,
+        "ratio": "1"
+      },
+      {
+        "eq36_scaled": "-5/48",
+        "eq37": "-5/48",
+        "m": 1,
+        "ratio": "1"
+      },
+      {
+        "eq36_scaled": "385/9216",
+        "eq37": "385/9216",
+        "m": 2,
+        "ratio": "1"
+      },
+      {
+        "eq36_scaled": "-85085/3981312",
+        "eq37": "-85085/3981312",
+        "m": 3,
+        "ratio": "1"
+      },
+      {
+        "eq36_scaled": "37182145/3057647616",
+        "eq37": "37182145/3057647616",
+        "m": 4,
+        "ratio": "1"
+      },
+      {
+        "eq36_scaled": "-1078282205/146767085568",
+        "eq37": "-1078282205/146767085568",
+        "m": 5,
+        "ratio": "1"
+      }
+    ],
+    "eq38_borel_laplace_rel_err": "5.7863944e-81",
+    "eq38_over_eq33_ratio": "1.0",
+    "pi_minus3i_gives_plus_S_over_2hbar": true,
+    "pi_plus3i_gives_minus_S_over_2hbar": true,
+    "universal_across_all_H_i": true
+  },
+  "robin": {
+    "S_tot_variation_matches_B": true,
+    "all_4_saddles_verified": true,
+    "angle_checks_at_Wmax_1903": [
+      {
+        "W_max_1903": 5.0,
+        "X_H2q1": 3.0,
+        "phi_exact_minus_1903": "3.536e-01",
+        "tan_phi_1903_at_Wmax": 1.06066017178,
+        "tan_phi_exact_at_Wmax": 0.707106781187,
+        "tan_theta_1903_at_Wmax": 0.707106781187,
+        "tan_theta_exact_at_Wmax": 0.707106781187,
+        "theta_exact_minus_1903": "1.110e-16",
+        "theta_exact_minus_phi_exact": "-2.220446e-16"
+      },
+      {
+        "W_max_1903": 3.666666666667,
+        "X_H2q1": 5.0,
+        "phi_exact_minus_1903": "2.143e-01",
+        "tan_phi_1903_at_Wmax": 0.714285714286,
+        "tan_phi_exact_at_Wmax": 0.5,
+        "tan_theta_1903_at_Wmax": 0.5,
+        "tan_theta_exact_at_Wmax": 0.5,
+        "theta_exact_minus_1903": "5.551e-17",
+        "theta_exact_minus_phi_exact": "-5.551115e-17"
+      },
+      {
+        "W_max_1903": 3.25,
+        "X_H2q1": 10.0,
+        "phi_exact_minus_1903": "7.207e-02",
+        "tan_phi_1903_at_Wmax": 0.405405405405,
+        "tan_phi_exact_at_Wmax": 0.333333333333,
+        "tan_theta_1903_at_Wmax": 0.333333333333,
+        "tan_theta_exact_at_Wmax": 0.333333333333,
+        "theta_exact_minus_1903": "0.000e+00",
+        "theta_exact_minus_phi_exact": "0.000000e+00"
+      },
+      {
+        "W_max_1903": 3.041666666667,
+        "X_H2q1": 50.0,
+        "phi_exact_minus_1903": "5.826e-03",
+        "tan_phi_1903_at_Wmax": 0.148683092608,
+        "tan_phi_exact_at_Wmax": 0.142857142857,
+        "tan_theta_1903_at_Wmax": 0.142857142857,
+        "tan_theta_exact_at_Wmax": 0.142857142857,
+        "theta_exact_minus_1903": "0.000e+00",
+        "theta_exact_minus_phi_exact": "-1.942890e-16"
+      }
+    ],
+    "beta_max_1903_formula": "(3*H^2*q1 - 4) / (3 * pi^2 * H^2 * (H^2*q1 - 2))",
+    "beta_min_formula": "1 / (3 * pi^2 * H^2)",
+    "exact_Wmax_vs_1903": [
+      {
+        "W_max_1903": "5.0",
+        "W_max_exact_tangent": "4.9999999999999997906",
+        "X_H2q1": 3.0,
+        "gap_at_W1903": "-4.5160676e-18",
+        "rel_diff": "4.187545e-17"
+      },
+      {
+        "W_max_1903": "3.6666666666666666667",
+        "W_max_exact_tangent": "3.6666666666666666667",
+        "X_H2q1": 5.0,
+        "gap_at_W1903": "5.5e-61",
+        "rel_diff": "4.677932e-22"
+      },
+      {
+        "W_max_1903": "3.25",
+        "W_max_exact_tangent": "3.25",
+        "X_H2q1": 10.0,
+        "gap_at_W1903": "1.4444444e-60",
+        "rel_diff": "4.4957903e-22"
+      },
+      {
+        "W_max_1903": "3.0416666666666666667",
+        "W_max_exact_tangent": "3.0416666666666666667",
+        "X_H2q1": 50.0,
+        "gap_at_W1903": "-2.9795918e-61",
+        "rel_diff": "4.6412764e-24"
+      },
+      {
+        "W_max_1903": "3.0020040080160320641",
+        "W_max_exact_tangent": "3.0020040080161563802",
+        "X_H2q1": 1000.0,
+        "gap_at_W1903": "1.9606957e-15",
+        "rel_diff": "4.1411034e-14"
+      }
+    ],
+    "mixed_regime_example": {
+      "H1": "2.0",
+      "H2": "0.5",
+      "S1": {
+        "mid": "19.73920880217871723766898",
+        "rad": "[6.02305e-80 +/- 3.29e-86]"
+      },
+      "S2": {
+        "mid": "315.8273408348594758027037",
+        "rad": "[9.63687e-79 +/- 4.75e-85]"
+      },
+      "S2_over_S1": "16",
+      "W1_over_betamin1": "2.00000000000",
+      "W2_over_betamin2": "0.125000000000",
+      "beta_star_imag": "-0.01688686394038962857397991",
+      "ln_J1_over_J2_mixed": "335.5665496370381930403727",
+      "ln_J1_over_J2_pure_HH": "-296.0881320326807585650347",
+      "ln_J1_over_J2_pure_LV": "296.0881320326807585650347",
+      "vac1_state": "HH stable (exp(+S1))",
+      "vac2_state": "LV unstable tunneling (exp(-S2))"
+    },
+    "nogo_quadratic": "X2 * r^2 - (3*X2 + 2)*r + 4 < 0",
+    "nogo_table": [
+      {
+        "X2_H2sq_q1": "2.01",
+        "gap_above_3": "0.411728187958583",
+        "r_max_S2_over_S1": "3.411728187958582547053669"
+      },
+      {
+        "X2_H2sq_q1": "2.5",
+        "gap_above_3": "0.317744687875783",
+        "r_max_S2_over_S1": "3.317744687875782520295562"
+      },
+      {
+        "X2_H2sq_q1": "3.0",
+        "gap_above_3": "0.257333957552922",
+        "r_max_S2_over_S1": "3.257333957552921861311941"
+      },
+      {
+        "X2_H2sq_q1": "5.0",
+        "gap_above_3": "0.145683229480096",
+        "r_max_S2_over_S1": "3.145683229480096030348813"
+      },
+      {
+        "X2_H2sq_q1": "10.0",
+        "gap_above_3": "0.0696938456699069",
+        "r_max_S2_over_S1": "3.069693845669906858918370"
+      },
+      {
+        "X2_H2sq_q1": "100.0",
+        "gap_above_3": "0.00669636199197063",
+        "r_max_S2_over_S1": "3.006696361991970634588853"
+      },
+      {
+        "X2_H2sq_q1": "10000.0",
+        "gap_above_3": "6.66696296954718e-5",
+        "r_max_S2_over_S1": "3.000066669629695471787675"
+      }
+    ],
+    "q_sol_satisfies_EOM_and_BC": true,
+    "r_max_limit_large_q1": "3"
+  },
+  "theorem": "T3_multivacuum_robin_nogo_and_neumann_audit"
+}
