@@ -1,6 +1,7 @@
 """Theorem 2: Resurgence, Exact Lefschetz-Thimble Intersection Numbers,
-Borel-Laplace Cancellation, and Settling the Open LHP theta -> 0+- Question
-of arXiv:2402.09981v3.
+Borel-Laplace Cancellation, Exact Non-Perturbative LHP Airy Form, and
+Complex-hbar Phase Scan (Cross-Checking arXiv:1705.05340v2, 1708.05104v2,
+and 2402.09981v3 Sec. II.A).
 
 Refuses optimized Python (-O / PYTHONOPTIMIZE) with exit code 2.
 """
@@ -451,16 +452,22 @@ def prove_gamma0_resurgence() -> dict[str, object]:
 
 
 def settle_lhp_open_question() -> dict[str, object]:
-    """Settle the open question in arXiv:2402.09981v3 Sec. II.A (p.6):
-    For Region (ii) (qi=0, qf > 3/Lambda), with N in (-oo, oo) bypassing N=0
-    in the LHP, is the theta -> 0+- limit of G_LHP(hbar) continuous, strictly
-    real (up to overall phase), and an exact solution of the homogeneous WDW
-    equation H_WDW G_LHP = 0?
+    """Cross-check arXiv:2402.09981v3 Sec. II.A (p.6) for Region (ii)
+    (qi=0, qf > 3/Lambda), with N in (-oo, oo) bypassing N=0 in the LHP.
 
-    We compute G_LHP(qf, 0; |hbar|*exp(i*theta)) directly by contour-deformed
-    80-dps quadrature at theta = +0.2, +0.05, +1e-4, 0, -1e-4, -0.05, -0.2,
-    verify continuity at theta = 0, reality of the phase-stripped value,
-    and exact WDW residual H_WDW G_LHP == 0 via analytic Airy identity!
+    Prior-work credit: Diaz Dorronsoro et al. (arXiv:1705.05340v2, Eqs. (2.3),
+    (2.6), (2.7)-(2.8) [PRD 96, 043505 Eqs. (5), (8), (9)-(10)]) and Feldbrugge,
+    Lehners, and Turok (arXiv:1708.05104v2, Sec. I.B and Sec. III.B.2,
+    Eqs. (17)-(18)) already showed that this contour yields a real solution of
+    the homogeneous Wheeler-DeWitt equation at theta = 0. We do NOT claim
+    novelty for theta = 0 reality or the WDW equation itself.
+
+    What this computation adds beyond those semiclassical treatments is:
+    (a) exact non-perturbative matching of 140-dps deformed contour quadrature
+        to i*A*[Bi(z0)*Ai(zf) + Ai(z0)*Bi(zf)] (real up to global phase i in
+        our sqrt(N) branch convention), and
+    (b) a complex-hbar phase scan hbar = |hbar|*exp(i*theta) across
+        theta in [-0.2, +0.2] verifying exact continuity across theta = 0.
     """
     V3 = 2 * mpmath.pi**2
     H = mpmath.mpf("0.9")
@@ -582,6 +589,13 @@ def settle_lhp_open_question() -> dict[str, object]:
         "theta0_re_over_abs": mpmath.nstr(re_abs, 12),
         "theta0_im_over_abs": mpmath.nstr(im_abs, 12),
         "theta0_is_real_up_to_phase_pi_over_2": bool(re_abs < mpmath.mpf("1e-55") or im_abs < mpmath.mpf("1e-55")),
+        "prior_work_note": (
+            "arXiv:1705.05340v2 Eqs. (2.3), (2.6), (2.7)-(2.8) [PRD 96, 043505 Eqs. (5), (8), (9)-(10)] "
+            "and arXiv:1708.05104v2 Sec. I.B, III.B.2 Eqs. (17)-(18) already proved that the full-line "
+            "LHP lapse contour yields a real solution of the homogeneous WDW equation at theta=0. "
+            "This test claims only the exact non-perturbative Airy identity and smooth complex-hbar "
+            "phase scan over theta in [-0.2, +0.2]."
+        ),
     }
 
 

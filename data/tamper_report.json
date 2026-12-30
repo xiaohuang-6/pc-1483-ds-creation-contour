@@ -1,5 +1,5 @@
 {
-  "passed": 30,
+  "passed": 32,
   "tests": [
     {
       "description": "T1 wrong dps=53",
@@ -67,7 +67,7 @@
       "status": "REJECTED"
     },
     {
-      "description": "T3 corrupted mixed-Robin exponent",
+      "description": "T3 corrupted mixed-Robin exponent (old bogus 335.57)",
       "id": "TM-14",
       "status": "REJECTED"
     },
@@ -150,7 +150,17 @@
       "description": "PYTHONOPTIMIZE=1 refused with exit 2",
       "id": "TM-30",
       "status": "REJECTED"
+    },
+    {
+      "description": "T3 wrong vac2 upper-saddle coeff (-1 instead of -87/256)",
+      "id": "TM-31",
+      "status": "REJECTED"
+    },
+    {
+      "description": "T5 wrong mixed-Robin winner (vac1 instead of vac2 at S1=20,S2=40,W1=1.5)",
+      "id": "TM-32",
+      "status": "REJECTED"
     }
   ],
-  "total": 30
+  "total": 32
 }

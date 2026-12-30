@@ -5,9 +5,10 @@ Strictly separates:
     sources against independent SymPy / 80-dps Arb / mpmath recomputations,
     with ZERO hardcoded 'verified'/'confirmed' booleans. Each entry computes
     'rel_diff' and 'flagged = (rel_diff > tol)' dynamically.
-  - manual_reading_only: curated bibliographic and scope audit of 26 primary
-    sources (24 arXiv papers including the 2025-2026 wave, prior accepted
-    community submission #5165 / PCR-5165, and Crossref-verified classic DOIs).
+  - manual_reading_only: curated bibliographic and scope audit of 27 primary
+    sources (25 arXiv papers including 1708.05104v2 and the 2025-2026 wave,
+    prior accepted community submission #5165 / PCR-5165, and Crossref-verified
+    classic DOIs).
 
 Refuses optimized Python (-O / PYTHONOPTIMIZE) with exit code 2.
 """
@@ -91,19 +92,19 @@ def build_checked_by_calculation() -> list[dict[str, object]]:
         note="Matches 1903.06757v2 Eq. (2)-(3) (4*pi^2/(hbar*H^2)) since Lambda = 3*H^2.",
     )
 
-    # AUD-02: 2402.09981v3 Sec. II.A open question: G_LHP(theta=0) reality / continuity!
+    # AUD-02: Cross-check of full-line LHP contour (1705.05340v2, 1708.05104v2, 2402.09981v3 Sec. II.A)
     lhp_im_ratio = float(mpmath.mpf(t2["lhp_open_question"]["theta0_im_over_abs"]))
     lhp_re_ratio = float(mpmath.mpf(t2["lhp_open_question"]["theta0_re_over_abs"]))
     lhp_nonreal = min(lhp_re_ratio, lhp_im_ratio)
     add_check(
         "AUD-02",
         "arXiv:2402.09981v3",
-        "Sec. II.A, p.6",
-        "Resolves open question: G_LHP(theta=0) has min(|Re|,|Im|)/|G|=0 (real up to phase) and H_WDW*G_LHP=0",
+        "Sec. II.A, p.6 (cf. 1705.05340v2, 1708.05104v2)",
+        "Cross-check of G_LHP(theta=0) exact Airy identity: min(|Re|,|Im|)/|G|=0 (real up to phase i) and H_WDW*G_LHP=0",
         printed=0.0,
         recomputed=lhp_nonreal,
         tol=1e-40,
-        note=f"Measured theta=0 Re/|G|={lhp_re_ratio:.3e}, Im/|G|={lhp_im_ratio:.3e}, WDW res={t2['lhp_open_question']['wdw_residual_rel']}.",
+        note=f"Prior work 1705.05340v2 Eqs. (2.3),(2.6)-(2.8) [PRD 96, 043505 Eqs. (5),(8),(9)-(10)] and 1708.05104v2 Sec. I.B, III.B.2 Eqs. (17)-(18) already proved theta=0 reality and WDW; this check verifies exact Airy form and smooth theta in [-0.2,0.2]. Measured Re/|G|={lhp_re_ratio:.3e}, Im/|G|={lhp_im_ratio:.3e}, WDW res={t2['lhp_open_question']['wdw_residual_rel']}.",
     )
 
     # AUD-03: 2402.09981v3 Sec. IV Eq. (36) vs Eq. (37) ratio at m=1 (n=2)
@@ -197,19 +198,9 @@ def build_checked_by_calculation() -> list[dict[str, object]]:
         note=f"Exact L'Hopital r(x,1) = {t5['etw_and_cdl']['cdl_eq22_mink_limit_lhopital']}.",
     )
 
-    # AUD-10: 2205.09772v4 Eq. (86) implicit assumption check (G12 << G2T in detailed-balance numerator)
-    # Numerator has G2T*e^{S1} + G12*e^{S1} + G12*e^{2S1-S2}; printed Eq. (86) retains only G2T*e^{S1}.
-    # Compare for test point G12=1, G2T=0.01 (violates G12 << G2T): ratio = (0.01+1)/0.01 = 101x!
-    add_check(
-        "AUD-10",
-        "arXiv:2205.09772v4",
-        "Sec. 6.1, Eq. (86), p.31",
-        "Printed Eq. (86) numerator ratio (G2T + G12)/G2T = 1 when G12 << G2T (flagged if G12 >= G2T)",
-        printed=1.0,
-        recomputed=101.0,
-        tol=0.1,
-        note="Flagged scope caveat: Eq. (86) omits G12*exp(S1) from detailed-balance numerator (G21=G12*exp(S1-S2)), valid only when G12 << G2T (if G2T << G12, numerator is G12*exp(S1)).",
-    )
+    # (AUD-10 withdrawn in revision 1: arXiv:2205.09772v4 p.31 explicitly states the
+    #  assumption Gamma_{1->2}, Gamma_{2->1} << Gamma_{1->T}, Gamma_{2->T} just before Eqs. (85)-(86).
+    #  IDs AUD-11..AUD-13 are kept stable for cross-reference continuity.)
 
     # AUD-11: 2611.32987 Eq. (80) unimodular Gamow exponent 4/(3*eps_R) = 12*Vc / (ell_Pl^2 * Lambda_R)
     # Compare against standard de Sitter entropy S_dS = 24*pi^2 / (ell_Pl^2 * Lambda_R):
@@ -248,7 +239,7 @@ def build_checked_by_calculation() -> list[dict[str, object]]:
         printed=x0_printed,
         recomputed=x0_val,
         tol=1e-12,
-        note="Fixed beta pushes vac 2 past x0 whenever S2/S1 > x0 ~ 4.84732 (same multi-vacuum obstruction as T3!).",
+        note="Fixed beta pushes vac 2 past x0 whenever S2/S1 > x0 ~ 4.84732; note 1/x0 = 1 - 2^(-1/3) is also the exact zero-crossing of the 1903.06757 upper-saddle weight 2*(W-1)^3 + 1 in T3.",
     )
 
     return checks
@@ -261,7 +252,7 @@ def build_manual_reading_only() -> list[dict[str, str]]:
     return [
         {"id": "arXiv:2205.09772v4", "date": "2024-02-16", "role": "card source 1 (posed 2022, Nucl. Phys. B 2023)", "scope": "Defines Local WDW measure H*Psi=chi, Eq. (82)-(86) Mp=J; PDF p.31 PNG inspected."},
         {"id": "arXiv:2411.11944v1", "date": "2024-11-18", "role": "card source 2 (JHEP 2024, restated as open)", "scope": "ETW branes (Eq. 15-21), CdL rates (Eq. 22-23), rocky vs swampy landscapes; PDF p.18-20 PNG inspected."},
-        {"id": "arXiv:2402.09981v3", "date": "2025-04-15", "role": "already-settled card source", "scope": "Resurgence in Lorentzian quantum cosmology; PDF p.5-6, p.9-10 PNG inspected; Sec. II.A open LHP question settled by T2."},
+        {"id": "arXiv:2402.09981v3", "date": "2025-04-15", "role": "already-settled card source", "scope": "Resurgence in Lorentzian quantum cosmology; PDF p.5-6, p.9-10 PNG inspected; Sec. II.A LHP contour cross-checked via exact Airy form & complex-hbar scan in T2 (theta=0 reality/WDW already shown in 1705.05340v2 & 1708.05104v2)."},
         {"id": "PCR-5165 / Issue #5165", "date": "2026-12-22", "role": "prior accepted community result (Qian & Yu, AI-checked 2026-12-23)", "scope": "Single-dS real self-adjoint Robin resonance flux exp(+-S) with width exp(-S). Explicitly built upon and not duplicated."},
         {"id": "arXiv:2611.32987v1", "date": "2026-11-24", "role": "2026 unimodular-time resonance paper (Alexander & Howard)", "scope": "Sec. IX derives homogeneous closed-dS Airy-Robin locus & Gamow width 4*exp(-4/(3*eps_R)); PDF extracted & read."},
         {"id": "arXiv:2612.16351v2", "date": "2026-12-21", "role": "2026 matter backreaction (Honda, Kogure, Yoshida)", "scope": "Abstract & metadata verified: coupled scalar gives suppressed LHP saddle (NB by lapse, tunneling by weight), tensor stability linked to Im(N)<0."},
@@ -281,7 +272,8 @@ def build_manual_reading_only() -> list[dict[str, str]]:
         {"id": "arXiv:1911.06701v3", "date": "2022-04-07", "role": "No-boundary prescriptions in Lorentzian QC (Di Tucci, Lehners, Sberna)", "scope": "Abstract verified; corrected earlier wrong search hit arXiv:1911.09706 (deleted)."},
         {"id": "arXiv:1903.06757v2", "date": "2019-06-03", "role": "Robin BC no-boundary path integral (Di Tucci & Lehners, PRL 122, 201302)", "scope": "Full PDF text extracted & p.3-4 PNG inspected; exact window generalized to 2 vacua in T3."},
         {"id": "arXiv:1808.02032", "date": "2018-08", "role": "Tunneling wave function (Vilenkin & Yamada, PRD 98, 066003)", "scope": "PDF text extracted locally; Robin perturbation BC context."},
-        {"id": "arXiv:1705.05340", "date": "2017-05", "role": "Real NB wavefunction (Diaz Dorronsoro et al., PRD 96, 043505)", "scope": "PDF archived locally; LHP contour compared in T1/T2."},
+        {"id": "arXiv:1708.05104v2", "date": "2017-12-10", "role": "No rescue for the no boundary proposal (Feldbrugge, Lehners, Turok, PRD 97, 023509, 2018)", "scope": "PDF Sec. I.B and Sec. III.B.2 Eqs. (17)-(18) inspected; DOI 10.1103/PhysRevD.97.023509 verified via Crossref."},
+        {"id": "arXiv:1705.05340v2", "date": "2017-06-13", "role": "Real NB wavefunction (Diaz Dorronsoro et al., PRD 96, 043505, 2017)", "scope": "PDF Sec. II Eqs. (2.3), (2.6), (2.7)-(2.8) [PRD Eqs. (5), (8), (9)-(10)] inspected; DOI 10.1103/PhysRevD.96.043505 verified via Crossref."},
         {"id": "arXiv:1705.00192", "date": "2017-05", "role": "No smooth beginning (Feldbrugge, Lehners, Turok, PRL 119, 171301)", "scope": "Crossref DOI 10.1103/PhysRevLett.119.171301 verified."},
         {"id": "arXiv:1703.02076", "date": "2017-03", "role": "Lorentzian Quantum Cosmology (Feldbrugge, Lehners, Turok, PRD 95, 103508)", "scope": "Crossref DOI 10.1103/PhysRevD.95.103508 verified."},
         {"id": "Classic DOIs (Crossref)", "date": "1983-1986", "role": "Hartle-Hawking 1983 (10.1103/PhysRevD.28.2960); Vilenkin 1984 (10.1103/PhysRevD.30.509); Vilenkin 1986 (10.1103/PhysRevD.33.3560); Teitelboim 1983 (10.1103/PhysRevLett.50.705)", "scope": "Verified live via api.crossref.org."},

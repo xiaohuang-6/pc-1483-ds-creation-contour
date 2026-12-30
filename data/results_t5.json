@@ -70,6 +70,25 @@
         "ln_J1_over_J2_LV_bos": "631.65467956498289076"
       }
     ],
+    "mixed_Robin_params_S1_20_S2_40": {
+      "W1": "1.50000000000",
+      "W2": "0.750000000000",
+      "f_W2": "0.96875000000000000000",
+      "ln_rJ_mixed": "-18.750000000000000000",
+      "note": "S2/S1=2 < 3 allows simultaneous HH for W1 in (2,3); at W1=1.5, vac2 upper saddle N1 gives exp(+(31/32)*S2) (if N1 dominates)."
+    },
+    "mixed_Robin_params_T3_S2_over_S1_16": {
+      "H1": "2.0",
+      "H2": "0.5",
+      "S1": "19.739208802178717238",
+      "S2": "315.82734083485947580",
+      "W1": "2.00000000000",
+      "W2": "0.125000000000",
+      "beta_abs": "0.016886863940389628574",
+      "f_W2": "-0.33984375000000000000",
+      "ln_rJ_mixed": "127.0711566640254922174941",
+      "note": "T3 benchmark (S2/S1=16 > 3); vac2 upper saddle N1 gives exp((-87/256)*S2) (if N1 dominates)."
+    },
     "phase_diagram_S1_20_S2_40": [
       {
         "G12": "1e-12",
@@ -84,9 +103,9 @@
           "winner": "vac1"
         },
         "mixed_Robin": {
-          "ln_p1_over_p2": "25.3284360229344938",
-          "sensitivity": "8.75651076271e-15",
-          "winner": "vac1"
+          "ln_p1_over_p2": "-21.0525850929921806",
+          "sensitivity": "0.999999999997",
+          "winner": "vac2"
         }
       },
       {
@@ -102,9 +121,9 @@
           "winner": "vac1"
         },
         "mixed_Robin": {
-          "ln_p1_over_p2": "11.5129254649702490",
-          "sensitivity": "8.75651951921e-21",
-          "winner": "vac1"
+          "ln_p1_over_p2": "-21.0525832279496679",
+          "sensitivity": "0.999997134960",
+          "winner": "vac2"
         }
       },
       {
@@ -120,9 +139,9 @@
           "winner": "vac1"
         },
         "mixed_Robin": {
-          "ln_p1_over_p2": "2.30258509320016105",
-          "sensitivity": "8.84407587031e-25",
-          "winner": "vac1"
+          "ln_p1_over_p2": "-21.0342876944542891",
+          "sensitivity": "0.972147507517",
+          "winner": "vac2"
         }
       },
       {
@@ -138,8 +157,8 @@
           "winner": "vac2"
         },
         "mixed_Robin": {
-          "ln_p1_over_p2": "-2.30258507238250967",
-          "sensitivity": "1.75130213449e-26",
+          "ln_p1_over_p2": "-20.3937581788334021",
+          "sensitivity": "0.258729001425",
           "winner": "vac2"
         }
       },
@@ -156,8 +175,100 @@
           "winner": "vac2"
         },
         "mixed_Robin": {
-          "ln_p1_over_p2": "-19.9526236733603871",
-          "sensitivity": "4.05177626478e-28",
+          "ln_p1_over_p2": "-20.0000000006509657",
+          "sensitivity": "3.49034297796e-10",
+          "winner": "vac2"
+        }
+      }
+    ],
+    "phase_diagram_T3_S2_over_S1_16": [
+      {
+        "G12": "1e-12",
+        "HH": {
+          "ln_p1_over_p2": "-298.390717125665804",
+          "sensitivity": "0.999999999990",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "25.3284360229345025",
+          "sensitivity": "2.57370105853e-117",
+          "winner": "vac1"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "25.3284360229345025",
+          "sensitivity": "6.51175199482e-44",
+          "winner": "vac1"
+        }
+      },
+      {
+        "G12": "1e-6",
+        "HH": {
+          "ln_p1_over_p2": "-298.390708125724304",
+          "sensitivity": "0.999990000100",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "11.5129254649702284",
+          "sensitivity": "2.57370363223e-123",
+          "winner": "vac1"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "11.5129254649702284",
+          "sensitivity": "6.51175850657e-50",
+          "winner": "vac1"
+        }
+      },
+      {
+        "G12": "1e-2",
+        "HH": {
+          "ln_p1_over_p2": "-298.305357276723647",
+          "sensitivity": "0.909090909091",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "2.30258509299404568",
+          "sensitivity": "2.59943806911e-127",
+          "winner": "vac1"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "2.30258509299404568",
+          "sensitivity": "6.57686951477e-54",
+          "winner": "vac1"
+        }
+      },
+      {
+        "G12": "1.0",
+        "HH": {
+          "ln_p1_over_p2": "-296.685969033436379",
+          "sensitivity": "0.0909090909091",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "-2.30258509299404568",
+          "sensitivity": "5.14740211706e-129",
+          "winner": "vac2"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "-2.30258509299404568",
+          "sensitivity": "1.30235039896e-55",
+          "winner": "vac2"
+        }
+      },
+      {
+        "G12": "1e9",
+        "HH": {
+          "ln_p1_over_p2": "-296.088132033580759",
+          "sensitivity": "9.99999999900e-11",
+          "winner": "vac2"
+        },
+        "LV": {
+          "ln_p1_over_p2": "-23.0258509299404568",
+          "sensitivity": "2.57370106110e-129",
+          "winner": "vac2"
+        },
+        "mixed_Robin": {
+          "ln_p1_over_p2": "-23.0258509299404568",
+          "sensitivity": "6.51175200133e-56",
           "winner": "vac2"
         }
       }
@@ -167,7 +278,7 @@
     "detM_formula": "G12*G2T + G21*G1T + G1T*G2T",
     "down_tunneling_trap_limit": "(G21 + G2T) / G12",
     "eq84_exact_match": true,
-    "eq86_implicit_assumption_flagged": "G12 << G2T required to drop G12*exp(S1) from detailed-balance numerator",
+    "eq86_explicit_assumption_verified": "2205.09772v4 p.31 explicitly assumes Gamma_{1->2}, Gamma_{2->1} << Gamma_{1->T}, Gamma_{2->T} just before Eqs. (85)-(86); full Mobius keeps G12*exp(S1) in the detailed-balance numerator",
     "m5_S_vec": [
       "20",
       "35",

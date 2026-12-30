@@ -1,5 +1,68 @@
-CPP OK: T1_ERR=2.8156504740263e-13 T2_ERR=9.930136612989092e-16 T3_ERR=4.683357775071009e-16 T4_ERR=2.838694712737969e-16 T5_ERR=1.110223024625157e-16 MAX_ERR=2.8156504740263e-13
-CROSSCHECK OK: G_causal_rel=2.644e-13 G_LHP0_rel=6.454e-14 G_x1_rel=4.627e-16 r_max10_rel=0.000e+00
-TAMPER OK: 30/30 rejected
+T1 OK
+  G_causal / (A*Ai(z0)*(Ai(zf)+iBi(zf))) = 1.0000000000000000000000000000000000 + i* -3.1300242045922973016497115518843321e-63
+  G_UHP match: {'basis': 'Ai(z0)*Ai(zf)', 'coeff_times_A': '2.0+0.0j', 'rel_err': '5.6717e-79'}
+  G_LHP match: {'basis': 'Bi(z0)*Ai(zf)+Ai(z0)*Bi(zf)', 'coeff_times_A': '0.0+1.0j', 'rel_err': '1.12802e-79'}
+  G_LHP cA/A: 4.0761165780498276329863954377314871e-125 + i* 405859456500761332313.99182449522358
+  G_LHP cB/A: -2.4075988693774687292483660362979343e-125 + i* 9.3785386916029070163937882621628098e-23
+  G_UHP cA/A: 1.8757077383205814032787576524325619e-22 + i* -9.1491086842022477078155188956143239e-149
+  G_UHP cB/A: 5.3787624106982102569333176414273561e-101 + i* -7.6064068795603306566098503252537920e-149
+  G_LHP im/abs: 1.0 re/abs: 1.7178398e-145
+  G_UHP im/abs: 0.0 re/abs: 1.0
+  T1 pert l=2 N4 asymp: -8*u + 24*I + 64/u - 192*I/u**2
+  T1 pert l=2 N1 asymp: -8*u - 24*I + 64/u + 192*I/u**2
+T2 OK
+  region_i_theta0: gap=none | pos_x=['x_0^+', 'x_0^-'] | uhp=['x_0^+', 'x_0^-', 'x_1^+', 'x_1^-', 'x_2^+', 'x_2^-', 'x_3^+', 'x_3^-'] | lhp=['x_0^+', 'x_1^-', 'x_2^+', 'x_3^-']
+  region_ii_theta0: gap=0.0 | pos_x=['x_0^+'] | uhp=['x_0^+', 'x_1^+', 'x_2^+', 'x_3^+'] | lhp=['x_0^+', 'x_0^-', 'x_1^+', 'x_1^-', 'x_2^+', 'x_2^-', 'x_3^+', 'x_3^-']
+  region_ii_theta_pos: gap=0.03760539003 | pos_x=['x_0^+'] | uhp=['x_0^+', 'x_1^+', 'x_2^+', 'x_3^+'] | lhp=['x_0^+', 'x_0^-', 'x_1^+', 'x_1^-', 'x_2^+', 'x_2^-', 'x_3^+', 'x_3^-']
+  region_ii_theta_neg: gap=0.03760539003 | pos_x=['x_0^+'] | uhp=['x_0^+', 'x_1^+', 'x_2^+', 'x_3^+'] | lhp=['x_0^+', 'x_0^-', 'x_1^+', 'x_1^-', 'x_2^+', 'x_2^-', 'x_3^+', 'x_3^-']
+  region_iii_theta0: gap=0.0 | pos_x=['x_0^+'] | uhp=['x_0^+', 'x_2^+'] | lhp=['x_0^+', 'x_1^-', 'x_2^+', 'x_3^-']
+  region_iii_theta_pos: gap=0.312622849 | pos_x=['x_0^+', 'x_0^-'] | uhp=['x_0^+', 'x_0^-', 'x_2^+', 'x_2^-'] | lhp=['x_0^+', 'x_0^-', 'x_1^-', 'x_2^+', 'x_2^-', 'x_3^-']
+  region_iii_theta_neg: gap=0.312622849 | pos_x=['x_0^+'] | uhp=['x_0^+', 'x_0^-', 'x_2^+', 'x_2^-'] | lhp=['x_0^+', 'x_0^-', 'x_1^-', 'x_2^+', 'x_2^-', 'x_3^-']
+  gamma0 cancel_err: 5.8511506e-81 sign: +
+  gamma0 borel_disc_err: 5.8511059e-81
+  gamma0 recon_p: 1.7020883e-81 recon_m: 1.7020883e-81
+  LHP theta=0 re/abs: 5.84065531411e-146 im/abs: 1.0 wdw_res: 1.5373387e-79
+  LHP theta=0 ratio_Bi0_Aif: 5.84065531411478e-146 +i* 1.00000000000000
+  LHP theta=0 ratio_Ai0_Bif: -2.10137150225997e-103 +i* -3.59783515589715e+42
+  LHP theta=0 ratio_Ai0_Aif: 2.52756348226971e-103 +i* 4.32753406310674e+42
+T3 OK
+  r_max limit (large q1): 3
+  X=3.0: W1903=5.0 | phi_err=3.536e-01 | th_err=1.110e-16 | th-phi=-2.220446e-16
+  X=5.0: W1903=3.666666666667 | phi_err=2.143e-01 | th_err=5.551e-17 | th-phi=-5.551115e-17
+  X=10.0: W1903=3.25 | phi_err=7.207e-02 | th_err=0.000e+00 | th-phi=0.000000e+00
+  X=50.0: W1903=3.041666666667 | phi_err=5.826e-03 | th_err=0.000e+00 | th-phi=-1.942890e-16
+  EXACT Wmax X=3.0: 1903=5.0 vs exact=4.9999999999999997906 (rel=4.187545e-17)
+  EXACT Wmax X=5.0: 1903=3.6666666666666666667 vs exact=3.6666666666666666667 (rel=4.677932e-22)
+  EXACT Wmax X=10.0: 1903=3.25 vs exact=3.25 (rel=4.4957903e-22)
+  EXACT Wmax X=50.0: 1903=3.0416666666666666667 vs exact=3.0416666666666666667 (rel=4.6412764e-24)
+  EXACT Wmax X=1000.0: 1903=3.0020040080160320641 vs exact=3.0020040080161563802 (rel=4.1411034e-14)
+  mixed_if_N1_dom: 127.0711566640254922174941 | vac2_N1_coeff: -0.33984375
+  eq36_vs_eq37: ['1', '1', '1', '1', '1', '1']
+  eq38_rel_err: 5.7863944e-81
+T4 OK
+  fR Wald R^2: 24*pi^2/Lambda + 192*pi^2*c2 | c2 cancels: True
+  fR Wald R^3: 24*pi^2/Lambda + 192*pi^2*c2 + 768*pi^2*c3*Lambda
+  GB chi(S4), chi(B4): 2 1 | cancels in S4 ratio: True
+  GB critical alpha_GB*Lambda: -3/4
+T5 OK
+  m5 min inv entry: 0.00487856275552328263 | neumann err: 0e-78
+  cdl_eq22_mink_limit (limit vs lhopital): (xc + 1)**(-2) vs (sqrt(xc**2 + 2*xc + 1) - 1)/(xc*(xc**2 + 2*xc + 1))
+  cdl_eq22_mink_matches_Sf: True | B_lim: 24*pi**2*MP**4/Vf
+  [S1=20,S2=40,W1=1.5,W2=0.75,ln_rJ=-18.75]
+  G12=1e-12: LV=vac1(sens=0.999515070076) | HH=vac2(sens=0.999999999990) | mix=vac2(sens=0.999999999997)
+  G12=1e-6: LV=vac1(sens=0.00205691605937) | HH=vac2(sens=0.999990000100) | mix=vac2(sens=0.999997134960)
+  G12=1e-2: LV=vac1(sens=2.08176472528e-7) | HH=vac2(sens=0.909090909088) | mix=vac2(sens=0.972147507517)
+  G12=1.0: LV=vac2(sens=4.12230718540e-9) | HH=vac2(sens=0.0909090915819) | mix=vac2(sens=0.258729001425)
+  G12=1e9: LV=vac2(sens=9.53728433408e-11) | HH=vac2(sens=1.00000001639e-10) | mix=vac2(sens=3.49034297796e-10)
+  [T3 S2/S1=16,W1=2,W2=1/8,ln_rJ=127.07]
+  G12=1e-12: LV=vac1 | HH=vac2 | mix=vac1
+  G12=1e-6: LV=vac1 | HH=vac2 | mix=vac1
+  G12=1e-2: LV=vac1 | HH=vac2 | mix=vac1
+  G12=1.0: LV=vac2 | HH=vac2 | mix=vac2
+  G12=1e9: LV=vac2 | HH=vac2 | mix=vac2
+AUDIT OK: checked=12, flagged=2 (['AUD-06', 'AUD-07']), manual=27
+CPP OK: T1_ERR=2.8156504740263e-13 T2_ERR=9.930136612989092e-16 T3_ERR=1.619843197852759e-15 T4_ERR=2.838694712737969e-16 T5_ERR=1.110223024625157e-16 MAX_ERR=2.8156504740263e-13
+CROSSCHECK OK: G_causal_rel=2.644e-13 G_LHP0_rel=6.454e-14 G_x1_rel=4.627e-16 r_max10_rel=0.000e+00 mixed_lnr_rel=7.828e-16
+TAMPER OK: 32/32 rejected
 MANIFEST=25 PYC_COUNT=0 LEAK_HITS=0
 GATE_FINAL=PASS

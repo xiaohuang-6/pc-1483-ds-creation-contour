@@ -1,19 +1,19 @@
 {
-  "audit_checked": 13,
-  "audit_flagged": 3,
+  "audit_checked": 12,
+  "audit_flagged": 2,
   "audit_flagged_ids": [
     "AUD-06",
-    "AUD-07",
-    "AUD-10"
+    "AUD-07"
   ],
-  "audit_manual": 26,
+  "audit_manual": 27,
   "cpp_max_err": "2.8156504740263e-13",
   "crosscheck_G_LHP0_rel": "6.454e-14",
   "crosscheck_G_causal_rel": "2.644e-13",
   "crosscheck_G_x1_rel": "4.627e-16",
+  "crosscheck_mixed_lnr_rel": "7.828e-16",
   "crosscheck_r_max10_rel": "0.000e+00",
   "dps": 80,
   "problem": "PC-1483",
-  "tamper_passed": 30,
-  "tamper_total": 30
+  "tamper_passed": 32,
+  "tamper_total": 32
 }

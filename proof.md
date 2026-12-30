@@ -45,7 +45,7 @@ Note that early evaluation of $G_{\rm LHP}$ along a small semicircle $r_0 = 1$ s
 
 ---
 
-## Theorem 2 — Resurgence, Exact Borel–Laplace Cancellation, and Settling the Open LHP Question of `arXiv:2402.09981v3`
+## Theorem 2 — Resurgence, Exact Borel–Laplace Cancellation, Exact Non-Perturbative LHP Airy Form, and Complex-$\hbar$ Phase Scan
 
 **8-Saddle $x$-Plane Decomposition.** Setting $N = x^2$ yields $F(x) = \frac{i}{\hbar}(\alpha x^6 + \beta x^2 + \gamma/x^2)$ with 8 saddle points $x_n^\pm = e^{i\pi n/2}\bigl[(\pm(-1)^n\sqrt{12\alpha\gamma+\beta^2}-\beta)/(6\alpha)\bigr]^{1/4}$ ($n=0,1,2,3$), all verified to $< 10^{-70}$ (and $< 10^{-15}$ in C++17). Normalized RK4 dual-thimble tracking under $\hbar = e^{i\theta}$ reproduces the exact causal Stokes behavior of `arXiv:2402.09981v3` Figs. 3 and 5:
 - **Region (i)** ($\alpha=1, \beta=-3, \gamma=-0.1, \theta=0$): non-degenerate (`pos_x = ['x_0^+', 'x_0^-']`).
@@ -61,11 +61,11 @@ Note that early evaluation of $G_{\rm LHP}$ along a small semicircle $r_0 = 1$ s
   $$G_{\rm full} = \mathcal{S}_0^- G_0 = \mathcal{S}_0^+ G_0 + G|_{x_1} + G|_{x_3}$$
   both holding to **`1.7020883e-81`**, proving that the Stokes multiplier jump ($0 \to +1$ for $x_1, x_3$) cancels the Borel discontinuity identically. Note $G|_{x_1}/L_0 = 0.47847852714436186087$ (i.e. $n_{x_1} = \frac{1}{2}$ in Eq. (27) so $2G|_{x_1}/L_0 = 0.956957$ matches the 1-loop prediction $1 - \frac{5}{12}\sqrt{3\alpha/\beta^3}\,\hbar = 0.948969$ up to $\mathcal{O}(\hbar^2)$).
 
-**Settling the Open Question of `arXiv:2402.09981v3` Sec. II.A (p. 6).** For Region (ii) ($q_i=0, q_f > 3/\Lambda$) with $N\in(-\infty,\infty)$ bypassing $N=0$ in the LHP, `arXiv:2402.09981v3` asks whether the $\theta \to 0^\pm$ limit of $G_{\rm LHP}(\hbar)$ is continuous, real, and satisfies the Wheeler–DeWitt equation. By direct 140-dps deformed contour quadrature across $\theta \in \{0.2, 0.05, 10^{-4}, 10^{-10}, 0, -10^{-10}, -10^{-4}, -0.05, -0.2\}$:
-1. **Exact closed form (all $\theta$):** $G_{\rm LHP}(q_f,0;\hbar) = i A\bigl[\operatorname{Bi}(z_0)\operatorname{Ai}(z_f) + \operatorname{Ai}(z_0)\operatorname{Bi}(z_f)\bigr]$, matching quadrature to **`2.40e-80`** at $\theta=0$ and `< 1e-55` for every $\theta$ scanned.
-2. **Smooth continuity at $\theta = 0$:** No Stokes jump exists in the full sum; $|G_{\rm LHP}(+10^{-10}) - G_{\rm LHP}(-10^{-10})|/|G_{\rm LHP}(0)| = 1.0302\times 10^{-8} = \mathcal{O}(2|S(N_4)|\theta)$.
-3. **Reality up to global phase:** At $\theta = 0$, $\operatorname{Re}(G_{\rm LHP})/|G_{\rm LHP}| =$ **`5.84e-146`** (strictly purely imaginary, hence a real standing wave up to $i$).
-4. **Wheeler–DeWitt equation:** Differentiating under the contour integral gives $|\hat{H}_{\rm WDW} G_{\rm LHP}|/|G_{\rm LHP}| =$ **`1.537e-79`**.
+**Exact Non-Perturbative LHP Airy Form and Complex-$\hbar$ Phase Scan (`arXiv:2402.09981v3` Sec. II.A, p. 6; cf. `arXiv:1705.05340v2`, `arXiv:1708.05104v2`).** For Region (ii) ($q_i=0, q_f > 3/\Lambda$) with $N\in(-\infty,\infty)$ bypassing $N=0$ in the LHP, `arXiv:2402.09981v3` asks whether the $\theta \to 0^\pm$ limit of $G_{\rm LHP}(\hbar)$ is continuous, real, and satisfies the Wheeler–DeWitt equation. We explicitly **withdraw** any claim to have newly established the $\theta=0$ reality or homogeneous Wheeler–DeWitt properties: Diaz Dorronsoro et al. (`arXiv:1705.05340v2`, Sec. II, Eqs. (2.3), (2.6), (2.7)–(2.8); published *Phys. Rev. D* **96**, 043505, Eqs. (5), (8), (9)–(10)) and Feldbrugge, Lehners, and Turok (`arXiv:1708.05104v2`, Sec. I.B and Sec. III.B.2, Eqs. (17)–(18); *Phys. Rev. D* **97**, 023509) already showed that this exact whole-real-line lapse contour passing below $N=0$ yields a real solution of the homogeneous Wheeler–DeWitt equation at $\theta=0$ (in our principal-$\sqrt{N}$ branch convention, this carries an overall phase $i$). What our 140-dps deformed contour quadrature across $\theta \in \{0.2, 0.05, 10^{-4}, 10^{-10}, 0, -10^{-10}, -10^{-4}, -0.05, -0.2\}$ adds beyond those semiclassical saddle-point analyses is:
+1. **Exact non-perturbative closed form (all $\theta$):** $G_{\rm LHP}(q_f,0;\hbar) = i A\bigl[\operatorname{Bi}(z_0)\operatorname{Ai}(z_f) + \operatorname{Ai}(z_0)\operatorname{Bi}(z_f)\bigr]$, matching quadrature to **`2.40e-80`** at $\theta=0$ and `< 1e-55` for every $\theta$ scanned.
+2. **Smooth continuity across $\theta = 0$:** Along the complex-$\hbar$ phase scan, no Stokes jump appears in the full sum; $|G_{\rm LHP}(+10^{-10}) - G_{\rm LHP}(-10^{-10})|/|G_{\rm LHP}(0)| = 1.0302\times 10^{-8} = \mathcal{O}(2|S(N_4)|\theta)$.
+3. **Reality up to global phase (consistency check with `1705.05340v2`):** At $\theta = 0$, $\operatorname{Re}(G_{\rm LHP})/|G_{\rm LHP}| =$ **`5.84e-146`** (purely imaginary in our $\sqrt{N}$ branch, hence a real standing wave up to $i$).
+4. **Wheeler–DeWitt equation (consistency check with `1705.05340v2`):** Differentiating directly under the contour integral gives $|\hat{H}_{\rm WDW} G_{\rm LHP}|/|G_{\rm LHP}| =$ **`1.537e-79`**.
 
 ---
 
@@ -83,7 +83,12 @@ The bound decreases monotonically with $X_2$ toward $\lim_{X_2\to\infty} r_{\max
 |---|---|---|---|---|---|---|---|
 | $r_{\max} = (S_2/S_1)_{\max}$ | `3.411728` | `3.317745` | `3.257334` | `3.145683` | `3.069694` | `3.006696` | `3.000067` |
 
-**Mixed-Regime Phase Flip.** For $H_1 = 2, H_2 = 0.5$ ($S_2/S_1 = 16 > 3$), choosing $|\beta| = 2\beta_{\min}(H_1) = 1/(6\pi^2) \approx 0.016887$ puts vacuum 1 at $W_1 = 2.0 \in (1, 3)$ (stable HH, $e^{+S_1}$) and vacuum 2 at $W_2 = 0.125 < 1$ (unstable tunneling, $e^{-S_2}$), driving the super-exponential ratio $\ln(J_1/J_2)_{\rm mixed} = S_1 + S_2 = 335.5665$ (versus $-296.0881$ pure HH and $+296.0881$ pure LV). Unlike `#5165` (where *real* Robin resonance requires exponential tuning $\delta\beta \sim e^{-S_i}$), here even the $\mathcal{O}(1)$-width complex Euclidean Robin window fails universally once $S_2/S_1 \ge 3$.
+**Exact Robin Saddle Weights and Mixed-Regime Benchmark.** Evaluating the exact on-shell Robin action $S_{\rm tot}(N)$ (SymPy and 80-dps numerical quadrature, independent of $q_1$) with $W \equiv 3\pi^2|\beta|H^2$ gives
+$$2\operatorname{Re}[i S_{\rm tot}(N_{1,2})] = \bigl[2(W-1)^3 + 1\bigr] S_{\rm dS}, \qquad 2\operatorname{Re}[i S_{\rm tot}(N_{3,4})] = +S_{\rm dS}.$$
+In particular, $2(W-1)^3+1 = -1$ (i.e., $e^{-S_{\rm dS}}$) occurs only in the Dirichlet limit $W=0$, and crosses zero at $W_0 = 1 - 2^{-1/3} \approx 0.206299$, where $1/W_0 = 2 + 2^{1/3} + 2^{2/3} = x_0 \approx 4.847322$ (matching the `arXiv:2308.01310v3` crossover in Theorem 4). For $H_1 = 2, H_2 = 0.5$ ($S_1 = 2\pi^2, S_2 = 32\pi^2, S_2/S_1 = 16 > 3$) and $|\beta| = 2\beta_{\min}(H_1) = 1/(6\pi^2) \approx 0.016887$ (evaluated directly from $S_{\rm tot}$ at $q_1 = 10$ and cross-checked at $q_1 = 25$):
+- Vacuum 1 ($W_1 = 2.0 \in (1, 3)$): $N_4$ ($\operatorname{Im} N = -1/4$, above $N_\star = -i/2$ and $N_{1,2}$ at $\operatorname{Im} N = -3/4$) gives $|{\rm amp}|^2 = e^{+S_1}$ (`+19.739209`); $N_{1,2}$ give $e^{+3S_1}$ (`+59.217626`).
+- Vacuum 2 ($W_2 = 0.125 = 1/8 < 1$): **no saddle** of the `arXiv:1903.06757v2` action gives $e^{-S_2}$. Its upper saddles $N_{1,2}$ ($\operatorname{Im} N = +3$) give $|{\rm amp}|^2 = \exp\bigl(-\frac{87}{256}S_2\bigr) \approx \exp(-0.339844\,S_2)$ (`-107.331948`), while its lower saddles $N_{3,4}$ ($\operatorname{Im} N = -4$) give $e^{+S_2}$ (`+315.827341`).
+- Consequently, *if* the upper saddle $N_1$ dominates for vacuum 2 while $N_4$ dominates for vacuum 1, direct computation gives $\ln(J_1/J_2)_{\rm mixed} = S_1 + \frac{87}{256}S_2 = \frac{103}{8}\pi^2 \approx \mathbf{127.071157}$ (strictly between pure HH `-296.088132` and pure LV `+296.088132`, rather than $S_1+S_2 = 335.57$). Unlike `#5165` (where *real* Robin resonance requires exponential tuning $\delta\beta \sim e^{-S_i}$), here the $\mathcal{O}(1)$-width complex Euclidean Robin window still fails to keep both vacua in their HH regimes once $S_2/S_1 \ge 3$.
 
 **Scale-Invariant Neumann Comparison (`arXiv:2402.09981v3` Sec. IV).** Exact SymPy derivation confirms Eqs. (30)–(31) verbatim: shifting $N = \bar N + p_i/\Lambda$ yields
 $$G[q_f; p_i] = \Psi(\hbar)\exp\!\left[\frac{iV_3}{\hbar}\frac{3}{\Lambda}\!\left(K p_i + \frac{p_i^3}{27}\right)\right],$$
@@ -111,17 +116,27 @@ The logarithmic sensitivity (identifiability Jacobian) is
 $$\frac{\partial \ln(p_1/p_2)}{\partial \ln(J_1/J_2)} = \frac{r_J \det M}{\bigl[(\Gamma_{2\to 1}+\Gamma_{2\to T})r_J + \Gamma_{2\to 1}\bigr]\bigl[\Gamma_{1\to 2}r_J + \Gamma_{1\to 2}+\Gamma_{1\to T}\bigr]} > 0.$$
 It equals $1$ in the uncoupled ("swampy") limit $\Gamma_{1\to 2} = \Gamma_{2\to 1} = 0$ and vanishes as $r_J \to 0$ or $r_J \to \infty$ whenever inter-vacuum tunneling is nonzero. The exact $p_1 = p_2$ boundary is $r_J^{\rm crit} = (\Gamma_{1\to 2}+\Gamma_{1\to T}-\Gamma_{2\to 1})/(\Gamma_{2\to 1}+\Gamma_{2\to T}-\Gamma_{1\to 2})$; for $\Gamma_{1\to 2} > \Gamma_{2\to 1}+\Gamma_{2\to T}$ (down-tunneling trap), $p_1/p_2 < (\Gamma_{2\to 1}+\Gamma_{2\to T})/\Gamma_{1\to 2} < 1$ for *every* $r_J > 0$.
 
-With CdL detailed balance $\Gamma_{2\to 1} = \Gamma_{1\to 2}e^{S_1-S_2}$, the HH numerator is $\Gamma_{2\to T}e^{S_1} + \Gamma_{1\to 2}e^{S_1} + \Gamma_{1\to 2}e^{2S_1-S_2}$. Thus `arXiv:2205.09772v4` Eq. (86) implicitly requires $\Gamma_{1\to 2} \ll \Gamma_{2\to T}$ (flagged as `AUD-10`).
+With CdL detailed balance $\Gamma_{2\to 1} = \Gamma_{1\to 2}e^{S_1-S_2}$, the exact unapproximated HH numerator is $\Gamma_{2\to T}e^{S_1} + \Gamma_{1\to 2}e^{S_1} + \Gamma_{1\to 2}e^{2S_1-S_2}$. Note that `arXiv:2205.09772v4` (p. 31, immediately before Eqs. (85)–(86)) **explicitly states** the assumption that tunneling to the terminal vacuum is much faster than tunneling between de Sitter vacua ($\Gamma_{1\to 2}, \Gamma_{2\to 1} \ll \Gamma_{1\to T}, \Gamma_{2\to T}$), approximating the diagonals by $\Gamma_{1\to T}, \Gamma_{2\to T}$ so that $\Gamma_{1\to 2}e^{S_1}$ drops out; accordingly Eq. (86) is consistent with its stated assumptions (`AUD-10` withdrawn in revision 1), and the tables below evaluate the exact unapproximated Möbius solution across all $\Gamma_{1\to 2}$.
 
-**Screening Benchmark ($S_1=20, S_2=40, \Gamma_{1\to T}=1, \Gamma_{2\to T}=0.1$, CdL detailed balance):**
+**Screening Benchmark 1 ($S_1=20, S_2=40, \Gamma_{1\to T}=1, \Gamma_{2\to T}=0.1$, CdL detailed balance).** Because $S_2/S_1 = 2 < 3$ lies below the Theorem 3 no-go threshold, $W_1 \in (2, 3)$ admits a simultaneous HH window for both vacua; for illustration, the `Mixed Robin` column uses $W_1 = 1.5, W_2 = 0.75$ with the exact `1903.06757v2` upper-saddle weight $f(W_2) = 2(W_2-1)^3 + 1 = +\frac{31}{32} = 0.96875$, giving $\ln(J_1/J_2)_{\rm mixed} = S_1 - \frac{31}{32}S_2 = -18.75$ (if $N_1$ dominates for vacuum 2):
 
-| $\Gamma_{1\to 2}$ | LV Winner (sens.) | HH Winner (sens.) | Mixed Robin Winner |
+| $\Gamma_{1\to 2}$ | LV Winner (sens.) | HH Winner (sens.) | Mixed Robin Winner (sens., $W_1=1.5$) |
 |---|---|---|---|
-| `1e-12` | `vac1` (`0.999515`) | `vac2` (`1.000000`) | `vac1` |
-| `1e-6` | `vac1` (`2.057e-3`) | `vac2` (`0.999990`) | `vac1` |
-| `1e-2` | `vac1` (`2.082e-7`) | `vac2` (`0.909091`) | `vac1` |
-| `1.0` | `vac2` (`4.122e-9`) | `vac2` (`0.090909`) | `vac2` |
-| `1e9` | `vac2` (`9.537e-11`) | `vac2` (`1.000e-10`) | `vac2` |
+| `1e-12` | `vac1` (`0.999515`) | `vac2` (`1.000000`) | `vac2` (`1.000000`) |
+| `1e-6` | `vac1` (`2.057e-3`) | `vac2` (`0.999990`) | `vac2` (`1.000000`) |
+| `1e-2` | `vac1` (`2.082e-7`) | `vac2` (`0.909091`) | `vac2` (`0.972148`) |
+| `1.0` | `vac2` (`4.122e-9`) | `vac2` (`0.090909`) | `vac2` (`0.258729`) |
+| `1e9` | `vac2` (`9.537e-11`) | `vac2` (`1.000e-10`) | `vac2` (`3.490e-10`) |
+
+**Screening Benchmark 2 (Theorem 3 no-go regime: $H_1=2, H_2=0.5, S_1=2\pi^2, S_2=32\pi^2, S_2/S_1=16 > 3, |\beta|=1/(6\pi^2), \Gamma_{1\to T}=1, \Gamma_{2\to T}=0.1$).** Here $W_1=2, W_2=1/8, f(W_2)=-87/256$, giving $\ln(J_1/J_2)_{\rm mixed} = (103/8)\pi^2 \approx 127.071157$ if $N_1$ dominates for vacuum 2:
+
+| $\Gamma_{1\to 2}$ | LV Winner | HH Winner | Mixed Robin Winner ($W_1=2, W_2=1/8$) |
+|---|---|---|---|
+| `1e-12` | `vac1` | `vac2` | `vac1` |
+| `1e-6` | `vac1` | `vac2` | `vac1` |
+| `1e-2` | `vac1` | `vac2` | `vac1` |
+| `1.0` | `vac2` | `vac2` | `vac2` |
+| `1e9` | `vac2` | `vac2` | `vac2` |
 
 **5-Vacuum Nonsingular M-Matrix & Neumann Series.** A strictly column-diagonally dominant 5-dS rate matrix (positive terminal drains) yields strictly positive $M^{-1}$ (`min entry = 0.00487856275552328263`), matching the 120-term Neumann series (`arXiv:2411.11944v1` Eq. 12) to `0e-78` at 80 dps. For $S = (20, 35, 55, 80, 120)$, HH puts `97.20%` of probability in vacuum 5 ($S_5=120$), while LV puts `78.90%` in vacuum 1 ($S_1=20$) and cascades `2.15%` into vacuum 5 despite direct $J_5/J_1 = e^{-100}$.
 
@@ -131,6 +146,6 @@ With CdL detailed balance $\Gamma_{2\to 1} = \Gamma_{1\to 2}e^{S_1-S_2}$, the HH
 
 ## Independent Verification & Primary-Source Audit
 
-- **ISO C++17 (`g++ -std=c++17 -O2 -Wall -Wextra -Werror`, zero warnings):** `T1_ERR=2.82e-13`, `T2_ERR=9.93e-16`, `T3_ERR=4.68e-16`, `T4_ERR=2.84e-16`, `T5_ERR=1.11e-16`, matching 80-dps Arb/mpmath (`G_causal_rel=2.644e-13`, `G_LHP0_rel=6.454e-14`, `G_x1_rel=4.627e-16`, `r_max10_rel=0.000e+00`).
-- **Dynamic audit (`data/audit_report.json`):** `13` `checked_by_calculation` entries (zero hardcoded `verified`/`confirmed` booleans), `3` flagged (`AUD-06`, `AUD-07`, `AUD-10`), `26` `manual_reading_only` entries spanning `2025–2026` arXiv preprints through 22 Dec 2026 (`2511.09621v2`, `2603.11003v3`, `2607.08815v2`, `2609.33452v2`, `2610.08596v2`, `2611.12510v1`, `2611.21717v1`, `2611.32987v1`, `2612.16351v2`), `#5165`/`PCR-5165`, and Crossref-verified classic DOIs.
-- **Tamper tests:** `30/30` rejected (`python3 -O` and `PYTHONOPTIMIZE=1` refused with exit code `2`), `PYC_COUNT=0`, `LEAK_HITS=0`, SHA-256 `manifest.json` verified.
+- **ISO C++17 (`g++ -std=c++17 -O2 -Wall -Wextra -Werror`, zero warnings):** `T1_ERR=2.82e-13`, `T2_ERR=9.93e-16`, `T3_ERR=1.62e-15`, `T4_ERR=2.84e-16`, `T5_ERR=1.11e-16`, matching 80-dps Arb/mpmath (`G_causal_rel=2.644e-13`, `G_LHP0_rel=6.454e-14`, `G_x1_rel=4.627e-16`, `r_max10_rel=0.000e+00`, `mixed_lnr_rel=7.828e-16`).
+- **Dynamic audit (`data/audit_report.json`):** `12` `checked_by_calculation` entries (zero hardcoded `verified`/`confirmed` booleans), `2` flagged (`AUD-06`, `AUD-07`; `AUD-10` withdrawn in revision 1), `27` `manual_reading_only` entries spanning `arXiv:1705.05340v2`, `arXiv:1708.05104v2`, `2025–2026` arXiv preprints through 22 Dec 2026 (`2511.09621v2`, `2603.11003v3`, `2607.08815v2`, `2609.33452v2`, `2610.08596v2`, `2611.12510v1`, `2611.21717v1`, `2611.32987v1`, `2612.16351v2`), `#5165`/`PCR-5165`, and Crossref-verified classic DOIs.
+- **Tamper tests:** `32/32` rejected (`python3 -O` and `PYTHONOPTIMIZE=1` refused with exit code `2`), `PYC_COUNT=0`, `LEAK_HITS=0`, SHA-256 `manifest.json` verified.

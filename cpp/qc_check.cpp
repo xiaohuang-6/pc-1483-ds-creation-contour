@@ -274,6 +274,33 @@ double check_t3() {
     const cd q0_1 = (3.0 * kPi * kPi * (q1 - H * H * N1 * N1) + N1 * alpha) / (3.0 * kPi * kPi * beta - N1) * beta;
     const cd q0_1_exp = 12.0 * kPi * kPi * beta * (cd(0.0, 1.0) + 3.0 * kPi * kPi * beta * H * H);
     max_err = std::max(max_err, std::abs(q0_1 - q0_1_exp));
+    // Verify mixed-regime Robin saddle weights directly from S_tot(N) at H1=2, H2=0.5, |beta|=1/(6*pi^2)
+    auto robin_Stot = [](double Hv, double q1v, double bv, cd Nv) {
+        const cd alphav(0.0, -6.0 * kPi * kPi);
+        const cd betav(0.0, -bv);
+        const cd denom = 3.0 * kPi * kPi * betav - Nv;
+        const cd c1 = -(alphav * betav + q1v - Hv * Hv * Nv * Nv) / denom * Nv;
+        const cd c0 = (3.0 * kPi * kPi * (q1v - Hv * Hv * Nv * Nv) + Nv * alphav) / denom * betav;
+        auto L = [&](double tv) {
+            const cd qv = Hv * Hv * Nv * Nv * tv * tv + c1 * tv + c0;
+            const cd qdv = 2.0 * Hv * Hv * Nv * Nv * tv + c1;
+            return 6.0 * kPi * kPi * (-qdv * qdv / (4.0 * Nv) + Nv * (1.0 - Hv * Hv * qv));
+        };
+        const cd integ = (L(0.0) + 4.0 * L(0.5) + L(1.0)) / 6.0;
+        return integ + alphav * c0 + c0 * c0 / (2.0 * betav);
+    };
+    const double H1m = 2.0, H2m = 0.5, q1m = 10.0, bm = 1.0 / (6.0 * kPi * kPi);
+    const double S1m = 8.0 * kPi * kPi / (H1m * H1m);
+    const double S2m = 8.0 * kPi * kPi / (H2m * H2m);
+    const cd N4_1 = cd(std::sqrt(H1m * H1m * q1m - 1.0), -1.0) / (H1m * H1m);
+    const cd N1_2 = cd(std::sqrt(H2m * H2m * q1m - 1.0), 1.0) / (H2m * H2m) + 6.0 * kPi * kPi * cd(0.0, -bm);
+    const double w1_N4 = 2.0 * (cd(0.0, 1.0) * robin_Stot(H1m, q1m, bm, N4_1)).real();
+    const double w2_N1 = 2.0 * (cd(0.0, 1.0) * robin_Stot(H2m, q1m, bm, N1_2)).real();
+    const double f_W2 = w2_N1 / S2m;
+    const double mixed_ln_r = w1_N4 - w2_N1;
+    max_err = std::max(max_err, std::abs(w1_N4 - S1m) / S1m);
+    max_err = std::max(max_err, std::abs(f_W2 - (-87.0 / 256.0)));
+    max_err = std::max(max_err, std::abs(mixed_ln_r - (103.0 / 8.0) * kPi * kPi) / mixed_ln_r);
     // Verify Neumann shift Eq. (31) at pi = -3i: exponent = +12*pi^2/Lambda
     const double Lam = 3.0 * H * H;
     const cd pi_m(0.0, -3.0);
@@ -281,6 +308,8 @@ double check_t3() {
     max_err = std::max(max_err, std::abs(exp_hh - cd(12.0 * kPi * kPi / Lam, 0.0)));
     std::cout << std::setprecision(16)
               << "T3_RMAX_X2_10=" << r_max << "\n"
+              << "T3_F_W2=" << f_W2 << "\n"
+              << "T3_MIXED_LN_R=" << mixed_ln_r << "\n"
               << "T3_ERR=" << max_err << "\n";
     return max_err;
 }

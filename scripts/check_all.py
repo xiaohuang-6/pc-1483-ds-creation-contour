@@ -198,13 +198,20 @@ def main() -> None:
     r10_py = float([x for x in t3["robin"]["nogo_table"] if x["X2_H2sq_q1"] == "10.0"][0]["r_max_S2_over_S1"])
     r10_rel = abs(float(cpp_kv["T3_RMAX_X2_10"]) - r10_py) / r10_py
     assert r10_rel < 1e-14, f"C++ vs Arb r_max(X2=10) mismatch: {r10_rel}"
+    t5 = json.loads((DATA_DIR / "results_t5.json").read_text(encoding="utf-8"))
+    mix_py = float(t3["robin"]["mixed_regime_example"]["ln_J1_over_J2_mixed_if_N1_dominates"])
+    mix_t5 = float(t5["etw_and_cdl"]["mixed_Robin_params_T3_S2_over_S1_16"]["ln_rJ_mixed"])
+    mix_rel = abs(float(cpp_kv["T3_MIXED_LN_R"]) - mix_py) / mix_py
+    mix_t5_rel = abs(mix_t5 - mix_py) / mix_py
+    assert mix_rel < 1e-14, f"C++ vs mpmath T3 mixed ln_r mismatch: {mix_rel}"
+    assert mix_t5_rel < 1e-15, f"T5 vs T3 mixed ln_r mismatch: {mix_t5_rel}"
     t2 = json.loads((DATA_DIR / "results_t2.json").read_text(encoding="utf-8"))
     gx1_re, gx1_im = [float(x) for x in cpp_kv["T2_GX1"].split(",")]
     py_gx1_re = float(t2["gamma0_resurgence"]["G_x1_thimble"]["re"])
     py_gx1_im = float(t2["gamma0_resurgence"]["G_x1_thimble"]["im"])
     gx1_rel = (((gx1_re - py_gx1_re) ** 2 + (gx1_im - py_gx1_im) ** 2) ** 0.5) / ((py_gx1_re**2 + py_gx1_im**2) ** 0.5)
     assert gx1_rel < 1e-12, f"C++ vs Arb G_x1 mismatch: {gx1_rel}"
-    xcheck_line = f"CROSSCHECK OK: G_causal_rel={gc_rel:.3e} G_LHP0_rel={gl_rel:.3e} G_x1_rel={gx1_rel:.3e} r_max10_rel={r10_rel:.3e}"
+    xcheck_line = f"CROSSCHECK OK: G_causal_rel={gc_rel:.3e} G_LHP0_rel={gl_rel:.3e} G_x1_rel={gx1_rel:.3e} r_max10_rel={r10_rel:.3e} mixed_lnr_rel={mix_rel:.3e}"
     lines.append(xcheck_line)
     print(xcheck_line)
 
@@ -222,6 +229,7 @@ def main() -> None:
         "crosscheck_G_LHP0_rel": f"{gl_rel:.3e}",
         "crosscheck_G_x1_rel": f"{gx1_rel:.3e}",
         "crosscheck_r_max10_rel": f"{r10_rel:.3e}",
+        "crosscheck_mixed_lnr_rel": f"{mix_rel:.3e}",
         "audit_checked": aud["checked_by_calculation_count"],
         "audit_flagged": aud["flagged_count"],
         "audit_flagged_ids": aud["flagged_ids"],

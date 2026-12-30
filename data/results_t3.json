@@ -150,12 +150,89 @@
       "S2_over_S1": "16",
       "W1_over_betamin1": "2.00000000000",
       "W2_over_betamin2": "0.125000000000",
+      "all_saddle_weights_vac1": {
+        "N1": {
+          "Im_N": "-0.75",
+          "Re_N": "1.5612494995996",
+          "coeff_of_SdS": "3.0",
+          "q0_im": "-1.70162045793727e-81",
+          "q0_re": "-2.0",
+          "two_Re_iS": "59.21762640653615171300695"
+        },
+        "N2": {
+          "Im_N": "-0.75",
+          "Re_N": "-1.5612494995996",
+          "coeff_of_SdS": "3.0",
+          "q0_im": "1.70162045793727e-81",
+          "q0_re": "-2.0",
+          "two_Re_iS": "59.21762640653615171300695"
+        },
+        "N3": {
+          "Im_N": "-0.25",
+          "Re_N": "-1.5612494995996",
+          "coeff_of_SdS": "1.0",
+          "q0_im": "0.0",
+          "q0_re": "0.0",
+          "two_Re_iS": "19.73920880217871723766898"
+        },
+        "N4": {
+          "Im_N": "-0.25",
+          "Re_N": "1.5612494995996",
+          "coeff_of_SdS": "1.0",
+          "q0_im": "0.0",
+          "q0_re": "0.0",
+          "two_Re_iS": "19.73920880217871723766898"
+        }
+      },
+      "all_saddle_weights_vac2": {
+        "N1": {
+          "Im_N": "3.0",
+          "Re_N": "4.89897948556636",
+          "coeff_of_SdS": "-0.33984375",
+          "q0_im": "6.89069689049168e-82",
+          "q0_re": "1.75",
+          "two_Re_iS": "-107.3319478618467749798251"
+        },
+        "N2": {
+          "Im_N": "3.0",
+          "Re_N": "-4.89897948556636",
+          "coeff_of_SdS": "-0.33984375",
+          "q0_im": "-6.89069689049168e-82",
+          "q0_re": "1.75",
+          "two_Re_iS": "-107.3319478618467749798251"
+        },
+        "N3": {
+          "Im_N": "-4.0",
+          "Re_N": "-4.89897948556636",
+          "coeff_of_SdS": "1.0",
+          "q0_im": "0.0",
+          "q0_re": "0.0",
+          "two_Re_iS": "315.8273408348594758027037"
+        },
+        "N4": {
+          "Im_N": "-4.0",
+          "Re_N": "4.89897948556636",
+          "coeff_of_SdS": "1.0",
+          "q0_im": "0.0",
+          "q0_re": "0.0",
+          "two_Re_iS": "315.8273408348594758027037"
+        }
+      },
       "beta_star_imag": "-0.01688686394038962857397991",
-      "ln_J1_over_J2_mixed": "335.5665496370381930403727",
+      "ln_J1_over_J2_mixed_exact_formula": "S1 + (87/256)*S2 = (103/8)*pi^2",
+      "ln_J1_over_J2_mixed_if_N1_dominates": "127.0711566640254922174941",
       "ln_J1_over_J2_pure_HH": "-296.0881320326807585650347",
       "ln_J1_over_J2_pure_LV": "296.0881320326807585650347",
-      "vac1_state": "HH stable (exp(+S1))",
-      "vac2_state": "LV unstable tunneling (exp(-S2))"
+      "no_saddle_gives_exp_minus_S2_for_vac2": true,
+      "q1_eval": "10.0",
+      "upper_saddle_coeff_formula": "2*(W - 1)^3 + 1",
+      "upper_saddle_zero_W": "0.20629947401590026262",
+      "upper_saddle_zero_inverse_equals_x0_2308": "4.8473221018630726395",
+      "vac1_N4_two_Re_iS": "19.73920880217871723766898",
+      "vac1_state": "N4 isolated (Im=-1/4, above N_star=-i/2 and N1/N2 at Im=-3/4): |amp|^2 = exp(+S1)",
+      "vac2_N1_coeff_of_S2": "-0.33984375",
+      "vac2_N1_two_Re_iS": "-107.3319478618467749798251",
+      "vac2_state": "W2=0.125 < 1; NO saddle gives exp(-S2). Upper saddles N1/N2 (Im=+3) give |amp|^2 = exp((-87/256)*S2) ~ exp(-0.340*S2); lower saddles N3/N4 (Im=-4) give exp(+S2)."
     },
     "nogo_quadratic": "X2 * r^2 - (3*X2 + 2)*r + 4 < 0",
     "nogo_table": [
@@ -196,7 +273,8 @@
       }
     ],
     "q_sol_satisfies_EOM_and_BC": true,
-    "r_max_limit_large_q1": "3"
+    "r_max_limit_large_q1": "3",
+    "upper_saddle_weight_formula_verified": true
   },
   "theorem": "T3_multivacuum_robin_nogo_and_neumann_audit"
 }

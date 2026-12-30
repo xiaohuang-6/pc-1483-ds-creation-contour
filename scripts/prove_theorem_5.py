@@ -89,9 +89,10 @@ def prove_rate_equation_and_identifiability() -> dict[str, object]:
     lim_p1p2_inf = sp.limit(mobius, r_J, sp.oo)
     assert sp.simplify(lim_p1p2_inf - (G21 + G2T) / G12) == 0
 
-    # Verify CdL detailed balance G21 = G12 * exp(S1 - S2) inside 2205.09772 Eq. (86):
-    # Numerator of Eq. (86) is (G21 + G2T)*e^{S1} + G21*e^{S2} = (G2T + G12*e^{S1-S2})*e^{S1} + G12*e^{S1}!
-    # Notice if G2T << G12, the numerator is ~ G12*e^{S1} (NOT G2T*e^{S1}!), flagging the implicit G12 << G2T assumption in Eq. (86)!
+    # Verify CdL detailed balance G21 = G12 * exp(S1 - S2) inside 2205.09772v4 Eq. (86):
+    # Numerator of Eq. (86) is (G21 + G2T)*e^{S1} + G21*e^{S2} = (G2T + G12*e^{S1-S2})*e^{S1} + G12*e^{S1}.
+    # Note: 2205.09772v4 p.31 explicitly assumes G12, G21 << G1T, G2T before Eqs. (85)-(86);
+    # retaining G12 keeps the G12*e^{S1} term in the unapproximated Mobius numerator.
     hh_num_db = sp.expand(((G21 + G2T) * sp.exp(S1) + G21 * sp.exp(S2)).subs(G21, G12 * sp.exp(S1 - S2)))
     hh_den_db = sp.expand((G12 * sp.exp(S1) + (G12 + G1T) * sp.exp(S2)).subs(G21, G12 * sp.exp(S1 - S2)))
     assert sp.simplify(hh_num_db - (G2T * sp.exp(S1) + G12 * sp.exp(S1) + G12 * sp.exp(2 * S1 - S2))) == 0
@@ -158,7 +159,7 @@ def prove_rate_equation_and_identifiability() -> dict[str, object]:
         "swampy_limit_sensitivity": 1,
         "rJ_crit_p1_eq_p2": "(G12 + G1T - G21) / (G21 + G2T - G12)",
         "down_tunneling_trap_limit": "(G21 + G2T) / G12",
-        "eq86_implicit_assumption_flagged": "G12 << G2T required to drop G12*exp(S1) from detailed-balance numerator",
+        "eq86_explicit_assumption_verified": "2205.09772v4 p.31 explicitly assumes Gamma_{1->2}, Gamma_{2->1} << Gamma_{1->T}, Gamma_{2->T} just before Eqs. (85)-(86); full Mobius keeps G12*exp(S1) in the detailed-balance numerator",
         "m5_column_drains": col_drains,
         "m5_inv_min_entry": arb_to_str(min_entry, 18),
         "m5_neumann_80term_err": arb_to_str(max_neum_err, 10),
@@ -297,43 +298,74 @@ def prove_etw_brane_bounds() -> dict[str, object]:
             }
         )
 
-    # Phase-diagram grid of (p1/p2) across 5 creation prescriptions at benchmark rates:
-    # S1 = 20, S2 = 40 (S2 - S1 = 20), G1T = 1.0, G2T = 0.1
+    # Phase-diagram grid of (p1/p2) using exact arXiv:1903.06757v2 upper-saddle weight f(W) = 2*(W-1)^3 + 1!
+    # Helper computes ln(p1/p2) and sensitivity stably without overflow.
+    def make_phase_rows(
+        S1_g: flint.arb, S2_g: flint.arb, ln_rJ_mix: flint.arb, G1T_g: flint.arb, G2T_g: flint.arb
+    ) -> list[dict[str, object]]:
+        rows = []
+        for g12_s in ("1e-12", "1e-6", "1e-2", "1.0", "1e9"):
+            g12_a = flint.arb(g12_s)
+            g21_a = g12_a * (S1_g - S2_g).exp()  # CdL detailed balance!
+
+            def ratio_p(ln_rJ: flint.arb) -> dict[str, str]:
+                t1 = (g21_a + G2T_g).log() + ln_rJ
+                t2 = g21_a.log()
+                mn = max(t1, t2)
+                ln_num = mn + ((t1 - mn).exp() + (t2 - mn).exp()).log()
+                d1 = g12_a.log() + ln_rJ
+                d2 = (g12_a + G1T_g).log()
+                md = max(d1, d2)
+                ln_den = md + ((d1 - md).exp() + (d2 - md).exp()).log()
+                lr = ln_num - ln_den
+                det_a = g12_a * G2T_g + g21_a * G1T_g + G1T_g * G2T_g
+                ln_sens = det_a.log() + ln_rJ - ln_num - ln_den
+                return {
+                    "ln_p1_over_p2": arb_to_str(lr, 18),
+                    "sensitivity": arb_to_str(ln_sens.exp(), 12),
+                    "winner": "vac1" if lr > 0 else "vac2",
+                }
+
+            rows.append(
+                {
+                    "G12": g12_s,
+                    "LV": ratio_p(S2_g - S1_g),
+                    "HH": ratio_p(S1_g - S2_g),
+                    "mixed_Robin": ratio_p(ln_rJ_mix),
+                }
+            )
+        return rows
+
+    def robin_upper_coeff(W: flint.arb) -> flint.arb:
+        return 2 * (W - 1) ** 3 + 1
+
+    # Benchmark 1: S1 = 20, S2 = 40 (S2/S1 = 2 < 3, so simultaneous HH exists for W1 in (2, 3)!).
+    # For a mixed parameter W1 = 1.5 in (1, 3), vac 2 has W2 = W1*(S1/S2) = 0.75 < 1,
+    # whose upper saddle N1 has f(W2) = 2*(0.75-1)^3 + 1 = +31/32 = +0.96875 (NOT -1!),
+    # giving ln(J1/J2)_mixed = S1 - f(W2)*S2 = 20 - 38.75 = -18.75 if N1 dominates.
     S1_g, S2_g = flint.arb(20), flint.arb(40)
     G1T_g, G2T_g = flint.arb("1.0"), flint.arb("0.1")
-    phase_rows = []
-    for g12_s in ("1e-12", "1e-6", "1e-2", "1.0", "1e9"):
-        g12_a = flint.arb(g12_s)
-        g21_a = g12_a * (S1_g - S2_g).exp()  # CdL detailed balance!
-        def ratio_p(ln_rJ: flint.arb) -> dict[str, str]:
-            # Compute log(p1/p2) stably without overflow!
-            # num = (g21 + G2T)*e^{ln_rJ} + g21; den = g12*e^{ln_rJ} + (g12 + G1T)
-            t1 = (g21_a + G2T_g).log() + ln_rJ
-            t2 = g21_a.log()
-            mn = max(t1, t2)
-            ln_num = mn + ((t1 - mn).exp() + (t2 - mn).exp()).log()
-            d1 = g12_a.log() + ln_rJ
-            d2 = (g12_a + G1T_g).log()
-            md = max(d1, d2)
-            ln_den = md + ((d1 - md).exp() + (d2 - md).exp()).log()
-            lr = ln_num - ln_den
-            # Sensitivity d ln(p1/p2) / d ln(J1/J2)
-            det_a = g12_a * G2T_g + g21_a * G1T_g + G1T_g * G2T_g
-            ln_sens = det_a.log() + ln_rJ - ln_num - ln_den
-            return {
-                "ln_p1_over_p2": arb_to_str(lr, 18),
-                "sensitivity": arb_to_str(ln_sens.exp(), 12),
-                "winner": "vac1" if lr > 0 else "vac2",
-            }
-        # Mixed Robin (e.g. vac1 HH, vac2 LV -> ln_rJ = +S1 + S2 = +60)
-        phase_rows.append(
-            {
-                "G12": g12_s,
-                "LV": ratio_p(S2_g - S1_g),
-                "HH": ratio_p(S1_g - S2_g),
-                "mixed_Robin": ratio_p(S1_g + S2_g),
-            }
-        )
+    W1_b1 = flint.arb("1.5")
+    W2_b1 = W1_b1 * (S1_g / S2_g)
+    fW2_b1 = robin_upper_coeff(W2_b1)
+    ln_rJ_mix_b1 = S1_g - fW2_b1 * S2_g
+    assert_arb_close(fW2_b1, flint.arb(31) / 32, "1e-70", "b1 f(W2)")
+    assert_arb_close(ln_rJ_mix_b1, flint.arb("-18.75"), "1e-70", "b1 ln_rJ_mix")
+    phase_rows = make_phase_rows(S1_g, S2_g, ln_rJ_mix_b1, G1T_g, G2T_g)
+
+    # Benchmark 2 (matches T3 no-go regime): H1 = 2, H2 = 0.5 (S1 = 2*pi^2, S2 = 32*pi^2, S2/S1 = 16 > 3),
+    # |beta| = 1/(6*pi^2) => W1 = 2, W2 = 1/8, f(W2) = -87/256, ln(J1/J2)_mixed = (103/8)*pi^2 ~ 127.071157.
+    H1_b2, H2_b2 = flint.arb(2), flint.arb("0.5")
+    S1_b2 = 8 * pi_a**2 / H1_b2**2
+    S2_b2 = 8 * pi_a**2 / H2_b2**2
+    beta_b2 = flint.arb(1) / (6 * pi_a**2)
+    W1_b2 = 3 * pi_a**2 * beta_b2 * H1_b2**2
+    W2_b2 = 3 * pi_a**2 * beta_b2 * H2_b2**2
+    fW2_b2 = robin_upper_coeff(W2_b2)
+    ln_rJ_mix_b2 = S1_b2 - fW2_b2 * S2_b2
+    assert_arb_close(fW2_b2, -flint.arb(87) / 256, "1e-70", "b2 f(W2)")
+    assert_arb_close(ln_rJ_mix_b2, flint.arb(103) / 8 * pi_a**2, "1e-70", "b2 ln_rJ_mix")
+    phase_rows_t3 = make_phase_rows(S1_b2, S2_b2, ln_rJ_mix_b2, G1T_g, G2T_g)
 
     return {
         "eq15_16_18_19_20_21_exact": True,
@@ -344,7 +376,27 @@ def prove_etw_brane_bounds() -> dict[str, object]:
         "cdl_eq22_mink_B_limit_formula": str(sp.simplify(B_mink_check)),
         "cdl_eq22_mink_matches_Sf_with_lhopital": bool(r_mink_matches_Sf),
         "etw_table": etw_rows,
+        "mixed_Robin_params_S1_20_S2_40": {
+            "W1": arb_to_str(W1_b1, 12),
+            "W2": arb_to_str(W2_b1, 12),
+            "f_W2": arb_to_str(fW2_b1, 20),
+            "ln_rJ_mixed": arb_to_str(ln_rJ_mix_b1, 20),
+            "note": "S2/S1=2 < 3 allows simultaneous HH for W1 in (2,3); at W1=1.5, vac2 upper saddle N1 gives exp(+(31/32)*S2) (if N1 dominates).",
+        },
         "phase_diagram_S1_20_S2_40": phase_rows,
+        "mixed_Robin_params_T3_S2_over_S1_16": {
+            "H1": "2.0",
+            "H2": "0.5",
+            "S1": arb_to_str(S1_b2, 20),
+            "S2": arb_to_str(S2_b2, 20),
+            "beta_abs": arb_to_str(beta_b2, 20),
+            "W1": arb_to_str(W1_b2, 12),
+            "W2": arb_to_str(W2_b2, 12),
+            "f_W2": arb_to_str(fW2_b2, 20),
+            "ln_rJ_mixed": arb_to_str(ln_rJ_mix_b2, 25),
+            "note": "T3 benchmark (S2/S1=16 > 3); vac2 upper saddle N1 gives exp((-87/256)*S2) (if N1 dominates).",
+        },
+        "phase_diagram_T3_S2_over_S1_16": phase_rows_t3,
     }
 
 
@@ -362,8 +414,12 @@ def main() -> None:
     print("  m5 min inv entry:", rate["m5_inv_min_entry"], "| neumann err:", rate["m5_neumann_80term_err"])
     print("  cdl_eq22_mink_limit (limit vs lhopital):", etw["cdl_eq22_mink_limit_sympy_limit"], "vs", etw["cdl_eq22_mink_limit_lhopital"])
     print("  cdl_eq22_mink_matches_Sf:", etw["cdl_eq22_mink_matches_Sf_with_lhopital"], "| B_lim:", etw["cdl_eq22_mink_B_limit_formula"])
+    print("  [S1=20,S2=40,W1=1.5,W2=0.75,ln_rJ=-18.75]")
     for pr in etw["phase_diagram_S1_20_S2_40"]:
-        print(f"  G12={pr['G12']}: LV={pr['LV']['winner']}(sens={pr['LV']['sensitivity']}) | HH={pr['HH']['winner']}(sens={pr['HH']['sensitivity']}) | mix={pr['mixed_Robin']['winner']}")
+        print(f"  G12={pr['G12']}: LV={pr['LV']['winner']}(sens={pr['LV']['sensitivity']}) | HH={pr['HH']['winner']}(sens={pr['HH']['sensitivity']}) | mix={pr['mixed_Robin']['winner']}(sens={pr['mixed_Robin']['sensitivity']})")
+    print("  [T3 S2/S1=16,W1=2,W2=1/8,ln_rJ=127.07]")
+    for pr in etw["phase_diagram_T3_S2_over_S1_16"]:
+        print(f"  G12={pr['G12']}: LV={pr['LV']['winner']} | HH={pr['HH']['winner']} | mix={pr['mixed_Robin']['winner']}")
 
 
 if __name__ == "__main__":

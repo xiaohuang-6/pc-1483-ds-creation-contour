@@ -1,4 +1,4 @@
-"""30 adversarial tamper tests for PC-1483.
+"""32 adversarial tamper tests for PC-1483.
 
 Each test mutates a critical invariant, mathematical sign, contour parameter,
 data artifact, manifest SHA-256, audit schema, or Python optimization guard
@@ -71,7 +71,12 @@ def _check_json_invariants(data_dir: pathlib.Path) -> None:
     assert t3["robin"]["q_sol_satisfies_EOM_and_BC"] is True
     assert t3["robin"]["all_4_saddles_verified"] is True
     assert t3["robin"]["r_max_limit_large_q1"] == "3"
-    assert float(t3["robin"]["mixed_regime_example"]["ln_J1_over_J2_mixed"]) > float(
+    assert t3["robin"]["upper_saddle_weight_formula_verified"] is True
+    assert t3["robin"]["mixed_regime_example"]["no_saddle_gives_exp_minus_S2_for_vac2"] is True
+    assert abs(float(t3["robin"]["mixed_regime_example"]["vac2_N1_coeff_of_S2"]) - (-87.0 / 256.0)) < 1e-12
+    ln_mix_t3 = float(t3["robin"]["mixed_regime_example"]["ln_J1_over_J2_mixed_if_N1_dominates"])
+    assert abs(ln_mix_t3 - (103.0 / 8.0) * (3.141592653589793 ** 2)) < 1e-9
+    assert float(t3["robin"]["mixed_regime_example"]["ln_J1_over_J2_pure_HH"]) < ln_mix_t3 < float(
         t3["robin"]["mixed_regime_example"]["ln_J1_over_J2_pure_LV"]
     )
     assert t3["neumann_2402_sec4"]["eq30_exact_match"] is True
@@ -95,10 +100,14 @@ def _check_json_invariants(data_dir: pathlib.Path) -> None:
     assert float(t5["rate_equation"]["m5_neumann_80term_err"]) < 1e-50
     assert t5["etw_and_cdl"]["boundary_correction_is_2x_bos"] is True
     assert t5["etw_and_cdl"]["cdl_eq22_mink_matches_Sf_with_lhopital"] is True
+    assert abs(float(t5["etw_and_cdl"]["mixed_Robin_params_S1_20_S2_40"]["f_W2"]) - 31.0 / 32.0) < 1e-12
+    assert abs(float(t5["etw_and_cdl"]["mixed_Robin_params_T3_S2_over_S1_16"]["f_W2"]) - (-87.0 / 256.0)) < 1e-12
+    assert t5["etw_and_cdl"]["phase_diagram_S1_20_S2_40"][0]["mixed_Robin"]["winner"] == "vac2"
 
-    # Audit invariants (strictly no hardcoded verified/confirmed booleans!)
+    # Audit invariants (strictly no hardcoded verified/confirmed booleans; AUD-10 withdrawn!)
     assert aud["checked_by_calculation_count"] >= 10
     assert aud["manual_reading_only_count"] >= 20
+    assert all(item["id"] != "AUD-10" for item in aud["checked_by_calculation"])
     for item in aud["checked_by_calculation"]:
         assert "verified" not in item and "confirmed" not in item
         expected_flag = bool(float(item["rel_diff"]) > float(item["tolerance"]))
@@ -164,7 +173,7 @@ def run_all_tamper_tests() -> tuple[int, int, list[dict[str, str]]]:
         # 12-16: T3 tampers
         expect_reject("TM-12", "T3 broken Robin BC", lambda: mutate("results_t3.json", lambda o: o["robin"].__setitem__("q_sol_satisfies_EOM_and_BC", False)))
         expect_reject("TM-13", "T3 wrong large-q1 S2/S1 limit (2 instead of 3)", lambda: mutate("results_t3.json", lambda o: o["robin"].__setitem__("r_max_limit_large_q1", "2")))
-        expect_reject("TM-14", "T3 corrupted mixed-Robin exponent", lambda: mutate("results_t3.json", lambda o: o["robin"]["mixed_regime_example"].__setitem__("ln_J1_over_J2_mixed", "-5.0")))
+        expect_reject("TM-14", "T3 corrupted mixed-Robin exponent (old bogus 335.57)", lambda: mutate("results_t3.json", lambda o: o["robin"]["mixed_regime_example"].__setitem__("ln_J1_over_J2_mixed_if_N1_dominates", "335.5665496370381930")))
         expect_reject("TM-15", "T3 broken Neumann Eq. (31) identity", lambda: mutate("results_t3.json", lambda o: o["neumann_2402_sec4"].__setitem__("eq31_exact_match", False)))
         expect_reject("TM-16", "T3 broken Eq. (38) Borel-Laplace error", lambda: mutate("results_t3.json", lambda o: o["neumann_2402_sec4"].__setitem__("eq38_borel_laplace_rel_err", "1e-2")))
 
@@ -236,6 +245,8 @@ def run_all_tamper_tests() -> tuple[int, int, list[dict[str, str]]]:
 
         expect_reject("TM-29", "python3 -O refused with exit 2", tamper_dash_O)
         expect_reject("TM-30", "PYTHONOPTIMIZE=1 refused with exit 2", tamper_pyopt)
+        expect_reject("TM-31", "T3 wrong vac2 upper-saddle coeff (-1 instead of -87/256)", lambda: mutate("results_t3.json", lambda o: o["robin"]["mixed_regime_example"].__setitem__("vac2_N1_coeff_of_S2", "-1.0")))
+        expect_reject("TM-32", "T5 wrong mixed-Robin winner (vac1 instead of vac2 at S1=20,S2=40,W1=1.5)", lambda: mutate("results_t5.json", lambda o: o["etw_and_cdl"]["phase_diagram_S1_20_S2_40"][0]["mixed_Robin"].__setitem__("winner", "vac1")))
 
     return len(results), len(results), results
 

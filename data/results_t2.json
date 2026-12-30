@@ -78,6 +78,7 @@
       "hbar_mag": "1.0",
       "qf": "3.0"
     },
+    "prior_work_note": "arXiv:1705.05340v2 Eqs. (2.3), (2.6), (2.7)-(2.8) [PRD 96, 043505 Eqs. (5), (8), (9)-(10)] and arXiv:1708.05104v2 Sec. I.B, III.B.2 Eqs. (17)-(18) already proved that the full-line LHP lapse contour yields a real solution of the homogeneous WDW equation at theta=0. This test claims only the exact non-perturbative Airy identity and smooth complex-hbar phase scan over theta in [-0.2, +0.2].",
     "theta0_im_over_abs": "1.0",
     "theta0_is_real_up_to_phase_pi_over_2": true,
     "theta0_re_over_abs": "5.84065531411e-146",

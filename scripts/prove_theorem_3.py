@@ -276,36 +276,134 @@ def prove_robin_exact_and_nogo() -> dict[str, object]:
             }
         )
 
-    # Also compute exact mixed-regime phase-flip example:
-    # H1 = 2.0 (S1 = 2*pi^2), H2 = 0.5 (S2 = 32*pi^2), so S2/S1 = 16 >> 3!
-    # Pick |beta| = 2.0 * beta_min(H1) = 2/(3*pi^2*4) = 1/(6*pi^2)
-    # Then for vac 1: |beta|/beta_min(H1) = 2.0 in (1, 3) => STABLE HH (e^{+S1})!
-    # For vac 2: |beta|/beta_min(H2) = 2.0/16 = 0.125 < 1 => UNSTABLE TUNNELING (e^{-S2})!
+    # Exact upper-saddle amplitude-squared weight 2*Re(i*S_tot(N_{1,2})) / S_dS = 2*(W - 1)^3 + 1!
+    Hp = sp.Symbol("Hp", positive=True)
+    up = sp.Symbol("up", positive=True)
+    Wp = sp.Symbol("Wp", positive=True)
+    S_hh_pos = sp.simplify(S_tot.subs({alpha: -6 * pi**2 * sp.I, H: Hp, q1: (1 + up**2) / Hp**2}))
+    SdS_pos = 8 * pi**2 / Hp**2
+    f_W_expected = 2 * (Wp - 1) ** 3 + 1
+    for sgn_u in (1, -1):
+        Ns_up = (sp.I + sgn_u * up) / Hp**2 + 6 * pi**2 * (-sp.I * Wp / (3 * pi**2 * Hp**2))
+        S_up = sp.simplify(S_hh_pos.subs({beta: -sp.I * Wp / (3 * pi**2 * Hp**2), N: Ns_up}))
+        ratio_up = sp.simplify(2 * sp.re(sp.I * S_up) / SdS_pos)
+        assert sp.simplify(ratio_up - f_W_expected) == 0, f"Upper saddle weight mismatch: {ratio_up}"
+    for sgn_u in (-1, 1):
+        Ns_dn = (-sp.I + sgn_u * up) / Hp**2
+        S_dn = sp.simplify(S_hh_pos.subs({beta: -sp.I * Wp / (3 * pi**2 * Hp**2), N: Ns_dn}))
+        ratio_dn = sp.simplify(2 * sp.re(sp.I * S_dn) / SdS_pos)
+        assert sp.simplify(ratio_dn - 1) == 0, f"Lower saddle weight mismatch: {ratio_dn}"
+    # Zero crossing of upper-saddle weight f(W) = 2*(W-1)^3 + 1 = 0 at W_0 = 1 - 2^(-1/3):
+    W_zero = 1 - 2 ** (-sp.Rational(1, 3))
+    assert sp.simplify(f_W_expected.subs(Wp, W_zero)) == 0
+    x0_2308 = 2 + 2 ** sp.Rational(1, 3) + 2 ** sp.Rational(2, 3)
+    assert sp.simplify(1 / W_zero - x0_2308) == 0
+
+    # Also compute exact mixed-regime example directly from S_tot(N) at all four saddles!
+    # H1 = 2.0 (S1 = 2*pi^2), H2 = 0.5 (S2 = 32*pi^2), so S2/S1 = 16 > 3.
+    # Pick |beta| = 2.0 * beta_min(H1) = 1/(6*pi^2) (beta = -i*|beta|).
+    # Vac 1: W1 = 2.0 in (1, 3) -> N4 gives |amp|^2 = exp(+S1), N1/N2 moved below N4 (Im=-3/4).
+    # Vac 2: W2 = 1/8 = 0.125 < 1 -> NO saddle gives exp(-S2)!
+    #   N1/N2 (Im=+3) give |amp|^2 = exp((2*(1/8-1)^3 + 1)*S2) = exp((-87/256)*S2) ~ exp(-0.339844*S2),
+    #   while N3/N4 (Im=-4) give exp(+S2).
+    def eval_robin_Stot(Hv: mpmath.mpf, q1v: mpmath.mpf, bv: mpmath.mpf, Nv: mpmath.mpc) -> mpmath.mpc:
+        alphav = -6j * mpmath.pi**2
+        betav = -1j * bv
+        denom = 3 * mpmath.pi**2 * betav - Nv
+        c1 = -(alphav * betav + q1v - Hv**2 * Nv**2) / denom * Nv
+        c0 = (3 * mpmath.pi**2 * (q1v - Hv**2 * Nv**2) + Nv * alphav) / denom * betav
+
+        def L(tv: mpmath.mpf) -> mpmath.mpc:
+            qv = Hv**2 * Nv**2 * tv**2 + c1 * tv + c0
+            qdv = 2 * Hv**2 * Nv**2 * tv + c1
+            return 6 * mpmath.pi**2 * (-qdv**2 / (4 * Nv) + Nv * (1 - Hv**2 * qv))
+
+        # L(t) is quadratic in t, so 3-point Simpson rule is exact
+        integ = (L(mpmath.mpf(0)) + 4 * L(mpmath.mpf("0.5")) + L(mpmath.mpf(1))) / 6
+        return integ + alphav * c0 + c0**2 / (2 * betav)
+
+    def all_saddle_weights(
+        Hv: mpmath.mpf, q1v: mpmath.mpf, bv: mpmath.mpf
+    ) -> tuple[dict[str, dict[str, str]], dict[str, tuple[mpmath.mpf, mpmath.mpf]]]:
+        uv = mpmath.sqrt(Hv**2 * q1v - 1)
+        betav = -1j * bv
+        SdS = 8 * mpmath.pi**2 / Hv**2
+        sads = {
+            "N1": (1j + uv) / Hv**2 + 6 * mpmath.pi**2 * betav,
+            "N2": (1j - uv) / Hv**2 + 6 * mpmath.pi**2 * betav,
+            "N3": (-1j - uv) / Hv**2,
+            "N4": (-1j + uv) / Hv**2,
+        }
+        res_map: dict[str, dict[str, str]] = {}
+        raw_map: dict[str, tuple[mpmath.mpf, mpmath.mpf]] = {}
+        for nm, Nv in sads.items():
+            Sv = eval_robin_Stot(Hv, q1v, bv, Nv)
+            two_re_iS = 2 * mpmath.re(1j * Sv)
+            coeff = two_re_iS / SdS
+            q0v = (3 * mpmath.pi**2 * (q1v - Hv**2 * Nv**2) + Nv * (-6j * mpmath.pi**2)) / (3 * mpmath.pi**2 * betav - Nv) * betav
+            raw_map[nm] = (two_re_iS, coeff)
+            res_map[nm] = {
+                "Re_N": mpmath.nstr(mpmath.re(Nv), 15),
+                "Im_N": mpmath.nstr(mpmath.im(Nv), 15),
+                "q0_re": mpmath.nstr(mpmath.re(q0v), 15),
+                "q0_im": mpmath.nstr(mpmath.im(q0v), 15),
+                "two_Re_iS": mpmath.nstr(two_re_iS, 25),
+                "coeff_of_SdS": mpmath.nstr(coeff, 25),
+            }
+        return res_map, raw_map
+
     pi_a = flint.arb.pi()
     H1_m, H2_m = flint.arb(2), flint.arb("0.5")
     S1_m = 8 * pi_a**2 / H1_m**2
     S2_m = 8 * pi_a**2 / H2_m**2
     beta_star = flint.arb(1) / (6 * pi_a**2)
+    b_mp = mpmath.mpf(1) / (6 * mpmath.pi**2)
+    w_vac1_q10, r_vac1_q10 = all_saddle_weights(mpmath.mpf("2"), mpmath.mpf("10"), b_mp)
+    w_vac2_q10, r_vac2_q10 = all_saddle_weights(mpmath.mpf("0.5"), mpmath.mpf("10"), b_mp)
+    _, r_vac2_q25 = all_saddle_weights(mpmath.mpf("0.5"), mpmath.mpf("25"), b_mp)
+    # Verify q1 independence of 2*Re(i*S_tot) between q1=10 and q1=25 at full 80-dps precision
+    assert abs(r_vac2_q10["N1"][1] - r_vac2_q25["N1"][1]) < mpmath.mpf("1e-70")
+    # Verify exact match with -87/256 and compute ln(J1/J2) directly from S_tot(N4) - S_tot(N1)!
+    w1_N4_mp = r_vac1_q10["N4"][0]
+    w2_N1_mp, w2_N1_coeff_mp = r_vac2_q10["N1"]
+    assert abs(w2_N1_coeff_mp - (-mpmath.mpf(87) / 256)) < mpmath.mpf("1e-70")
+    ln_mixed_mp = w1_N4_mp - w2_N1_mp
+    assert abs(ln_mixed_mp - (mpmath.mpf(103) / 8 * mpmath.pi**2)) < mpmath.mpf("1e-70")
+    no_exp_minus_S2 = all(abs(c - (-1)) > mpmath.mpf("0.5") for _, c in r_vac2_q10.values())
+    assert no_exp_minus_S2
+
     mixed_example = {
         "H1": "2.0",
         "H2": "0.5",
+        "q1_eval": "10.0",
         "S1": arb_to_ball(S1_m, 25),
         "S2": arb_to_ball(S2_m, 25),
         "S2_over_S1": "16",
         "beta_star_imag": arb_to_str(-beta_star, 25),
         "W1_over_betamin1": arb_to_str(beta_star * 3 * pi_a**2 * H1_m**2, 12),
         "W2_over_betamin2": arb_to_str(beta_star * 3 * pi_a**2 * H2_m**2, 12),
-        "vac1_state": "HH stable (exp(+S1))",
-        "vac2_state": "LV unstable tunneling (exp(-S2))",
-        "ln_J1_over_J2_mixed": arb_to_str(S1_m + S2_m, 25),
+        "upper_saddle_coeff_formula": "2*(W - 1)^3 + 1",
+        "upper_saddle_zero_W": mpmath.nstr(1 - 2 ** (-mpmath.mpf(1) / 3), 20),
+        "upper_saddle_zero_inverse_equals_x0_2308": mpmath.nstr(1 / (1 - 2 ** (-mpmath.mpf(1) / 3)), 20),
+        "vac1_state": "N4 isolated (Im=-1/4, above N_star=-i/2 and N1/N2 at Im=-3/4): |amp|^2 = exp(+S1)",
+        "vac2_state": "W2=0.125 < 1; NO saddle gives exp(-S2). Upper saddles N1/N2 (Im=+3) give |amp|^2 = exp((-87/256)*S2) ~ exp(-0.340*S2); lower saddles N3/N4 (Im=-4) give exp(+S2).",
+        "no_saddle_gives_exp_minus_S2_for_vac2": bool(no_exp_minus_S2),
+        "vac2_N1_coeff_of_S2": mpmath.nstr(w2_N1_coeff_mp, 25),
+        "vac2_N1_two_Re_iS": mpmath.nstr(w2_N1_mp, 25),
+        "vac1_N4_two_Re_iS": mpmath.nstr(w1_N4_mp, 25),
+        "ln_J1_over_J2_mixed_if_N1_dominates": mpmath.nstr(ln_mixed_mp, 25),
+        "ln_J1_over_J2_mixed_exact_formula": "S1 + (87/256)*S2 = (103/8)*pi^2",
         "ln_J1_over_J2_pure_HH": arb_to_str(S1_m - S2_m, 25),
         "ln_J1_over_J2_pure_LV": arb_to_str(S2_m - S1_m, 25),
+        "all_saddle_weights_vac1": w_vac1_q10,
+        "all_saddle_weights_vac2": w_vac2_q10,
     }
 
     return {
         "q_sol_satisfies_EOM_and_BC": True,
         "S_tot_variation_matches_B": True,
         "all_4_saddles_verified": True,
+        "upper_saddle_weight_formula_verified": True,
         "beta_min_formula": "1 / (3 * pi^2 * H^2)",
         "beta_max_1903_formula": "(3*H^2*q1 - 4) / (3 * pi^2 * H^2 * (H^2*q1 - 2))",
         "nogo_quadratic": "X2 * r^2 - (3*X2 + 2)*r + 4 < 0",
@@ -460,6 +558,7 @@ def main() -> None:
         print(f"  X={ac['X_H2q1']}: W1903={ac['W_max_1903']} | phi_err={ac['phi_exact_minus_1903']} | th_err={ac['theta_exact_minus_1903']} | th-phi={ac['theta_exact_minus_phi_exact']}")
     for ex in robin["exact_Wmax_vs_1903"]:
         print(f"  EXACT Wmax X={ex['X_H2q1']}: 1903={ex['W_max_1903']} vs exact={ex['W_max_exact_tangent']} (rel={ex['rel_diff']})")
+    print("  mixed_if_N1_dom:", robin["mixed_regime_example"]["ln_J1_over_J2_mixed_if_N1_dominates"], "| vac2_N1_coeff:", robin["mixed_regime_example"]["vac2_N1_coeff_of_S2"])
     print("  eq36_vs_eq37:", [x["ratio"] for x in neumann["eq36_vs_eq37_ratios"]])
     print("  eq38_rel_err:", neumann["eq38_borel_laplace_rel_err"])
 
